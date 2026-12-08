@@ -52,13 +52,11 @@ function landing() {
       <img class="hero-background" src="assets/hero-latest.png" width="2021" height="778" fetchpriority="high" alt="">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
-        <div class="hero-eyebrow"><span>BX / BRAND / DIGITAL</span><span>PORTFOLIO / 2026</span></div>
-        <h1 class="hero-name" aria-label="Jihye Min"><span class="hero-first">Jihye</span><span class="hero-last">Min</span></h1>
+        <h1 class="hero-name">Jihye Min</h1>
         <p class="hero-description">브랜드와 사람을 이해하고,<br>경험을 디자인합니다.</p>
       </div>
       <div class="hero-footer"><div class="hero-footer-row">
         <p class="hero-role">BX & Brand Design · UI/UX Design · Web Design</p>
-        <a class="hero-work-link" href="#/work">Selected work</a>
       </div></div>
     </section>
     <section class="section featured" id="work" aria-labelledby="work-title"><a class="section-heading reveal" href="#/work"><h2 id="work-title" class="roll">FEATURED PROJECTS</h2><p>브랜드 기획부터 디지털 디자인까지, 다양한 프로젝트를 소개합니다.</p></a><div class="project-grid">${projects.map((p,i)=>projectCard(p,i)).join('')}</div></section>

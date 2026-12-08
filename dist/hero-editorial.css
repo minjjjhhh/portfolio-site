@@ -1,45 +1,30 @@
 @font-face{font-family:'DM Sans';src:url('assets/DMSans-Variable.ttf') format('truetype');font-style:normal;font-weight:100 1000;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url('assets/InstrumentSerif-Italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('assets/InstrumentSerif-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 
-/* The homepage navigation floats over the hero, as in the Figma wireframe. */
+/* Calm, fashion-editorial typography; preserve the existing image and palette. */
 body[data-page=home] .header{position:fixed;top:0;left:0;right:0;width:100%}
 body[data-page=home] .header:not(.is-scrolled){background:transparent;backdrop-filter:none;box-shadow:none}
-
-.hero--editorial{height:660px;min-height:660px;padding:112px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:0;color:var(--blue-dark)}
+.hero--editorial{height:660px;min-height:660px;padding:160px var(--pad) 56px;display:flex;flex-direction:column;justify-content:space-between;gap:0;color:var(--blue-dark)}
 .hero--editorial .hero-background{opacity:1;object-position:center}
 .hero--editorial .hero-shade{background:linear-gradient(90deg,rgba(247,247,245,.58),rgba(247,247,245,0) 72%)}
-.hero-content{display:flex;flex-direction:column;gap:28px;position:relative}
-.hero-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;letter-spacing:.14em;line-height:1.25;font-optical-sizing:none;font-variation-settings:'opsz' 14;animation:editorial-reveal .8s var(--ease) both}
-.hero-eyebrow>span:last-child{letter-spacing:.1em;text-align:right}
-.hero--editorial .hero-name{display:flex;align-items:baseline;gap:20px;width:100%;font-family:'DM Sans',sans-serif;font-optical-sizing:none;font-variation-settings:'opsz' 14;font-size:clamp(116px,13.333333vw,192px);font-weight:500;line-height:1;letter-spacing:-.07em;text-align:left;white-space:nowrap;color:var(--blue-dark);animation:editorial-reveal 1.1s var(--ease) .08s both}
-.hero-first{display:inline-block}
-.hero-last{display:inline-block;font-family:'Instrument Serif',Georgia,serif;font-size:1.15625em;font-weight:400;font-style:italic;line-height:1;letter-spacing:-.04em}
-.hero--editorial .hero-description{font-size:26px;line-height:1.45;font-weight:400;color:var(--blue-dark);max-width:none;animation:editorial-reveal 1s var(--ease) .22s both}
-.hero-footer{position:relative;padding-top:20px;border-top:1px solid #132f4538;animation:editorial-reveal 1s var(--ease) .35s both}
-.hero-footer-row{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hero-content{display:flex;flex-direction:column;gap:36px;position:relative}
+.hero--editorial .hero-name{display:block;width:100%;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(100px,13.055556vw,188px);font-weight:400;font-style:normal;line-height:1.05;letter-spacing:-.02em;text-align:left;white-space:nowrap;color:var(--blue-dark);animation:calm-hero-reveal 1.15s var(--ease) both}
+.hero--editorial .hero-description{font-size:24px;line-height:1.5;font-weight:400;color:var(--blue-dark);max-width:none;animation:calm-hero-reveal 1.1s var(--ease) .15s both}
+.hero-footer{position:relative;animation:calm-hero-reveal 1.1s var(--ease) .25s both}
+.hero-footer-row{display:flex;align-items:center}
 .hero--editorial .hero-role{font-family:'DM Sans',sans-serif;font-optical-sizing:none;font-variation-settings:'opsz' 14;font-size:14px;line-height:1.4;font-weight:400;color:#36566a;animation:none}
-.hero-work-link{display:inline-flex;justify-content:center;align-items:center;flex:none;min-height:52px;padding:16px 24px;border-radius:32px;background:var(--blue-dark);color:var(--bg);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;line-height:1.3;transition:background .3s,transform .3s var(--ease)}
-.hero-work-link:hover{background:var(--blue);transform:translateY(-2px)}
-.hero-work-link:focus-visible{outline-offset:5px}
-@keyframes editorial-reveal{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes calm-hero-reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:1100px){
- .hero--editorial{height:620px;min-height:620px;padding-top:108px;padding-bottom:32px}
- .hero--editorial .hero-description{font-size:24px}
- .hero--editorial .hero-name{gap:16px}
- .hero-eyebrow{font-size:12px}
+ .hero--editorial{height:620px;min-height:620px;padding-top:156px;padding-bottom:44px}
+ .hero--editorial .hero-description{font-size:23px}
 }
 @media(max-width:700px){
- .hero--editorial{height:620px;min-height:620px;padding:112px 24px 28px}
+ .hero--editorial{height:560px;min-height:560px;padding:144px 24px 40px}
  .hero--editorial .hero-background{object-position:65% center}
  .hero--editorial .hero-shade{background:linear-gradient(90deg,rgba(247,247,245,.72),rgba(247,247,245,.12))}
- .hero-content{gap:28px}
- .hero-eyebrow{font-size:10px;letter-spacing:.1em;gap:12px}
- .hero-eyebrow>span:last-child{letter-spacing:.06em}
- .hero--editorial .hero-name{gap:10px;font-size:clamp(60px,21vw,116px);line-height:1.04}
- .hero--editorial .hero-description{font-size:22px;line-height:1.55}
- .hero-footer{padding-top:20px}
- .hero-footer-row{flex-direction:column;align-items:flex-start;gap:20px}
+ .hero-content{gap:32px}
+ .hero--editorial .hero-name{font-size:clamp(62px,22vw,118px);line-height:1.08}
+ .hero--editorial .hero-description{font-size:21px;line-height:1.6}
  .hero--editorial .hero-role{max-width:270px;font-size:12px;line-height:1.6}
- .hero-work-link{font-size:14px;min-height:48px;padding:14px 22px}
 }
-@media(prefers-reduced-motion:reduce){.hero--editorial .hero-name,.hero-content,.hero-eyebrow,.hero--editorial .hero-description,.hero-footer{animation:none;opacity:1;transform:none;filter:none}.hero-work-link:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero--editorial .hero-name,.hero--editorial .hero-description,.hero-footer{animation:none;opacity:1;transform:none}}
