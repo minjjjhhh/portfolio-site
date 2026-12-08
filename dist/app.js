@@ -48,7 +48,19 @@ function footer() {
 
 function landing() {
   const images=['branding','uiux','website','visual-ai'];
-  return `<section class="hero" id="home" aria-label="디자이너 소개"><img class="hero-background" src="assets/hero-latest.png" width="2021" height="778" fetchpriority="high" alt=""><div class="hero-shade"></div><div class="hero-inner"><h1 class="hero-name" aria-label="Jihye Minⓜ">${graphemes('Jihye Minⓜ').map((c,i)=>`<span class="char-wrap" aria-hidden="true"><span class="hero-char" style="--i:${i}">${c===' '?'&nbsp;':escapeHTML(c)}</span></span>`).join('')}</h1><p class="hero-description">브랜드와 사람을 이해하고, 경험을 디자인합니다.</p></div><p class="hero-role">BX & Brand Design · UI/UX Design · Web Design</p></section>
+  return `<section class="hero hero--editorial" id="home" aria-label="디자이너 소개">
+      <img class="hero-background" src="assets/hero-latest.png" width="2021" height="778" fetchpriority="high" alt="">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow"><span>BX / BRAND / DIGITAL</span><span>PORTFOLIO / 2026</span></div>
+        <h1 class="hero-name" aria-label="Jihye Min"><span class="hero-first">Jihye</span><span class="hero-last">Min</span></h1>
+        <p class="hero-description">브랜드와 사람을 이해하고,<br>경험을 디자인합니다.</p>
+      </div>
+      <div class="hero-footer"><div class="hero-footer-row">
+        <p class="hero-role">BX & Brand Design · UI/UX Design · Web Design</p>
+        <a class="hero-work-link" href="#/work">Selected work</a>
+      </div></div>
+    </section>
     <section class="section featured" id="work" aria-labelledby="work-title"><a class="section-heading reveal" href="#/work"><h2 id="work-title" class="roll">FEATURED PROJECTS</h2><p>브랜드 기획부터 디지털 디자인까지, 다양한 프로젝트를 소개합니다.</p></a><div class="project-grid">${projects.map((p,i)=>projectCard(p,i)).join('')}</div></section>
     <section class="section" id="services" aria-labelledby="services-title"><div class="section-heading reveal"><h2 id="services-title">What I Do</h2><p>UI·브랜딩부터 웹·모바일 제품의 전체 디자인까지</p></div><div class="service-grid">${services.map(([title,tags,desc],i)=>`<article class="service-card reveal" style="--delay:${i%2*.1}s"><div class="service-visual"><img src="assets/${images[i]}.png" width="${i===1?1672:1536}" height="${i===1?941:1024}" loading="lazy" alt="${escapeHTML(title)} 디자인 작업 무드보드" data-parallax></div><h3>${escapeHTML(title)}</h3><div class="service-detail"><div class="tags">${tags.map(t=>`<span class="tag"><img src="assets/check.svg" width="24" height="24" alt="">${escapeHTML(t)}</span>`).join('')}</div><p>${escapeHTML(desc)}</p></div></article>`).join('')}</div></section>
     <section class="section about-section" id="about" aria-labelledby="about-title"><h2 class="reveal" id="about-title">About me</h2><p class="about-intro">일상의 경험을 더 나은 디자인으로 연결하는<br> BX 디자이너입니다.</p><div class="about-split"><div class="portrait reveal"><img src="assets/about.png" width="1536" height="1024" loading="lazy" alt="노트북으로 디자인 작업 중인 지혜" data-parallax></div><div class="about-statement"><p class="about-body">브랜드와 사용자를 이해하고,<br> 문제를 발견해 기획과<br> 디자인으로 풀어내는 과정을 좋아합니다.<br> <br> 브랜드의 방향을 고민하는 일부터<br> 웹·모바일 화면까지, 사람들이 더 쉽고,<br> 더 즐겁게 경험할 수 있는<br> 디자인을 만들고자 합니다.</p><a class="cta roll upper reveal" href="#contact">Get in Touch ↗</a></div></div></section>${contact()}${footer()}`;
