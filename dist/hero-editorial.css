@@ -10,6 +10,8 @@ body[data-page=home] .header:not(.is-scrolled){background:transparent;backdrop-f
 .hero-content{display:flex;flex-direction:column;gap:36px;position:relative}
 .hero--editorial .hero-name{display:block;width:100%;font-family:'SB Aggro',sans-serif;font-size:clamp(100px,13.055556vw,188px);font-weight:500;font-style:normal;line-height:1.05;letter-spacing:-.1em;text-align:left;white-space:nowrap;color:var(--blue-dark);background:linear-gradient(99.98deg,#132f45 2.4%,#2f74ab 50.5%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:calm-hero-reveal 1.15s var(--ease) both}
 .hero--editorial .hero-description{font-size:24px;line-height:1.5;font-weight:400;color:var(--blue-dark);max-width:none;animation:calm-hero-reveal 1.1s var(--ease) .15s both}
+/* Extend the gradient paint box beyond Aggro's line box without moving the layout. */
+.hero--editorial .hero-name{padding-block:.15em;margin-block:-.15em}
 .hero-footer{position:relative;animation:calm-hero-reveal 1.1s var(--ease) .25s both}
 .hero-footer-row{display:flex;align-items:center}
 .hero--editorial .hero-role{font-family:'DM Sans',sans-serif;font-optical-sizing:none;font-variation-settings:'opsz' 14;font-size:14px;line-height:1.4;font-weight:400;color:#36566a;animation:none}
