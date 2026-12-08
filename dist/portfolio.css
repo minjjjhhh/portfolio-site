@@ -25,7 +25,7 @@
 .socials>a{padding:0;display:grid;place-items:center;width:27.022px;height:27.022px;transition:transform .3s}
 .socials>a:hover{transform:translateY(-4px)}
 .case-back-top{position:fixed;right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:58px;height:58px;background:linear-gradient(145deg,#fffefa,#eeeae3);color:var(--blue-dark);padding:0;border:1px solid #d5dfe5;border-radius:50%;box-shadow:inset 1px 1px 2px #ffffffed,inset -2px -3px 5px #132f450a,0 4px 14px #132f4514;z-index:30;transition:transform .25s,background .25s,box-shadow .25s,color .25s}
-.case-back-top svg{filter:drop-shadow(0 1px 0 #fff);transition:transform .25s}
+.case-back-top svg{overflow:visible;filter:drop-shadow(0 2px 1px #132f4526);transition:transform .25s}
 .case-back-top:hover{background:linear-gradient(145deg,#fffefa,#e6eff4);box-shadow:inset 1px 1px 2px #ffffffed,inset -2px -3px 5px #132f450a,0 6px 18px #132f4524;transform:translateY(-3px)}
 .case-back-top:hover svg{transform:translateY(-1px)}
 .case-back-top:active{transform:translateY(0);box-shadow:inset 1px 2px 5px #132f451c}
