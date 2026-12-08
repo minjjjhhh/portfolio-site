@@ -58,6 +58,7 @@
     }
     if (event.target.closest('.case-back-top')) {
       window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      document.querySelector('main')?.focus({preventScroll: true});
     }
   });
   viewer.addEventListener('click', event => {
@@ -102,15 +103,5 @@
     drag = null;
     stage.classList.remove('is-dragging');
   });
-  let scheduled = false;
-  addEventListener('scroll', () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      const button = document.querySelector('.case-back-top');
-      if (button) button.hidden = scrollY < 700;
-    });
-  }, {passive: true});
   addEventListener('resize', () => { if (viewer.open) size(); });
 })();

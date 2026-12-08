@@ -85,7 +85,7 @@ function portfolioCase(slug) {
       <h2 class="sr-only">${escapeHTML(project.name)} 케이스스터디 본문</h2>
       ${pages.map((page,i)=>`<figure class="portfolio-page"><button type="button" class="portfolio-page-open" data-case-image="${slug}" data-page-index="${i}" aria-label="${escapeHTML(page.alt)} 확대 보기"><img src="${page.src}" width="${page.width}" height="${page.height}" loading="${i===0?'eager':'lazy'}" decoding="async" alt="${escapeHTML(page.alt)}"></button></figure>`).join('')}
     </section>
-  </article>${caseNavigation(slug==='oliveyoung'?'ithinkso':'mova')}${contact()}${footer()}<button type="button" class="case-back-top" aria-label="페이지 맨 위로" hidden>맨 위로 ↑</button>`;
+  </article>${caseNavigation(slug==='oliveyoung'?'ithinkso':'mova')}${contact()}${footer()}`;
 }
 
 function mova() {
@@ -157,7 +157,7 @@ function initForm(){
     }
   });
 }
-let pendingScroll=false;function updateScroll(){pendingScroll=false;document.querySelector('.header').classList.toggle('is-scrolled',scrollY>20);if(!reduceMotion.matches){main.querySelectorAll('[data-parallax]').forEach(img=>{const rect=img.parentElement.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight){const n=(innerHeight/2-rect.top-rect.height/2)/innerHeight;img.style.setProperty('--parallax',Math.max(-22,Math.min(22,n*32))+'px');}});}for(const {el,chars}of reading){const rect=el.getBoundingClientRect();const progress=reduceMotion.matches?1:Math.max(0,Math.min(1,(innerHeight*.92-rect.top)/(innerHeight*.42+rect.height)));chars.forEach((c,i)=>c.classList.toggle('is-lit',i/chars.length<progress));}}
+let pendingScroll=false;function updateScroll(){pendingScroll=false;const topButton=document.querySelector('.case-back-top');if(topButton)topButton.hidden=scrollY<700;document.querySelector('.header').classList.toggle('is-scrolled',scrollY>20);if(!reduceMotion.matches){main.querySelectorAll('[data-parallax]').forEach(img=>{const rect=img.parentElement.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight){const n=(innerHeight/2-rect.top-rect.height/2)/innerHeight;img.style.setProperty('--parallax',Math.max(-22,Math.min(22,n*32))+'px');}});}for(const {el,chars}of reading){const rect=el.getBoundingClientRect();const progress=reduceMotion.matches?1:Math.max(0,Math.min(1,(innerHeight*.92-rect.top)/(innerHeight*.42+rect.height)));chars.forEach((c,i)=>c.classList.toggle('is-lit',i/chars.length<progress));}}
 addEventListener('scroll',()=>{if(!pendingScroll){pendingScroll=true;requestAnimationFrame(updateScroll);}},{passive:true});addEventListener('resize',updateScroll);
 const cursor=document.querySelector('.project-cursor');let pointer={x:0,y:0},cursorPoint={x:0,y:0},cursorRAF=0;
 function followCursor(){cursorPoint.x+=(pointer.x-cursorPoint.x)*.2;cursorPoint.y+=(pointer.y-cursorPoint.y)*.2;cursor.style.translate=`${cursorPoint.x}px ${cursorPoint.y}px`;if(cursor.classList.contains('visible'))cursorRAF=requestAnimationFrame(followCursor);else cursorRAF=0;}
