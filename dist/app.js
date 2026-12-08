@@ -1,5 +1,6 @@
 'use strict';
 const CONTACT_EMAIL='minjjjhhh@gmail.com';
+const CONTACT_ENDPOINT='https://formspree.io/f/mljndavk';
 const main=document.querySelector('main');
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
@@ -33,12 +34,12 @@ function contact() {
   return `<section class="section contact-section" id="contact" aria-labelledby="contact-title">
     <div class="section-heading reveal"><h2 id="contact-title">CONTACT</h2><p>채용 관련 연락은 아래 양식으로 남겨주세요.</p></div>
     <div class="contact-split"><div class="contact-profile reveal"><div class="contact-portrait"><img src="assets/contact.png" width="1254" height="1254" loading="lazy" alt="노트북 앞에서 디자인을 고민하는 지혜의 일러스트"><div class="socials"><a href="https://www.instagram.com/__j1hy3/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 새 탭에서 보기"><img src="assets/instagram.svg" width="22.5184" height="22.5184" alt=""></a><button type="button" data-info="profile" aria-label="이력서 및 자기소개서 안내"><img src="assets/user.svg" width="27.0221" height="27.0221" alt=""></button></div></div><div class="contact-details"><a class="roll" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div></div>
-    <form class="contact-form reveal" novalidate>
+    <form class="contact-form reveal" action="${CONTACT_ENDPOINT}" method="POST" novalidate>
       <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="이름을 입력해 주세요" autocomplete="name" required maxlength="100" aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="이메일을 입력해 주세요" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
       <div class="field"><label for="service">Service · 서비스 선택</label><select id="service" name="service" required aria-describedby="service-error"><option value="">서비스 선택</option>${services.map(s=>`<option>${escapeHTML(s[0])}</option>`).join('')}<option>채용 문의</option><option>Other</option></select><p class="field-error" id="service-error"></p></div>
       <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="함께 나누고 싶은 이야기를 남겨주세요" required maxlength="4000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error"></p></div>
-      <button class="cta roll" type="submit">Send Message ↗</button><p class="form-note">메일 앱에서 작성한 내용을 확인하고 전송해 주세요.</p><p class="form-status" role="status" aria-live="polite"></p>
+      <button class="cta" type="submit">Send Message ↗</button><p class="form-note">입력하신 이름·이메일·문의 내용은 Formspree를 통해 전달되며, 문의 답변에 사용됩니다.</p><p class="form-status" role="status" aria-live="polite"></p>
     </form></div></section>`;
 }
 
@@ -127,8 +128,35 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]'
 window.addEventListener('popstate',()=>go(location.hash||'#home',true));
 window.addEventListener('hashchange',()=>go(location.hash||'#home',true));
 const dialog=document.querySelector('dialog');dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에서 작성한 내용은 이 사이트의 서버로 전송되지 않습니다. Send Message를 선택하면 사용자의 메일 앱으로 내용이 전달되며, 실제 전송은 메일 앱에서 완료됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요. 프로젝트 비주얼 및 일부 문구는 피그마 와이어프레임의 자리표시자입니다.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
-function initForm(){const form=main.querySelector('form');if(!form)return;const fields=[...form.querySelectorAll('input,select,textarea')];function validate(el){let error='';if(!el.value.trim())error=el.name==='service'?'서비스를 선택해 주세요.':'내용을 입력해 주세요.';else if(el.type==='email'&&!el.validity.valid)error='올바른 이메일 주소를 입력해 주세요.';el.setAttribute('aria-invalid',String(!!error));form.querySelector('#'+el.id+'-error').textContent=error;return !error;}fields.forEach(el=>{el.addEventListener('blur',()=>validate(el));el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')validate(el);form.querySelector('.form-status').textContent='';});});form.addEventListener('submit',e=>{e.preventDefault();let valid=true;fields.forEach(el=>{if(!validate(el))valid=false;});if(!valid){form.querySelector('[aria-invalid=true]')?.focus();return;}const data=new FormData(form);const subject=`[디자인 문의] ${data.get('service')} — ${data.get('name')}`;const body=`이름: ${data.get('name')}\n이메일: ${data.get('email')}\n서비스: ${data.get('service')}\n\n${data.get('message')}`;const href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;const mail=document.createElement('a');mail.href=href;mail.hidden=true;document.body.append(mail);mail.click();mail.remove();form.querySelector('.form-status').textContent='메일 작성 창을 열었습니다. 메일 앱에서 전송을 완료해 주세요. 창이 열리지 않았다면 '+CONTACT_EMAIL+'으로 직접 보내 주세요.';});}
+function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 서비스 선택 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요. 프로젝트 비주얼 및 일부 문구는 피그마 와이어프레임의 자리표시자입니다.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
+function initForm(){
+  const form=main.querySelector('.contact-form');if(!form)return;
+  const fields=[...form.querySelectorAll('input,select,textarea')];
+  const status=form.querySelector('.form-status');
+  const button=form.querySelector('[type=submit]');
+  let sending=false;
+  function validate(el){let error='';if(!el.value.trim())error=el.name==='service'?'서비스를 선택해 주세요.':'내용을 입력해 주세요.';else if(el.type==='email'&&!el.validity.valid)error='올바른 이메일 주소를 입력해 주세요.';el.setAttribute('aria-invalid',String(!!error));form.querySelector('#'+el.id+'-error').textContent=error;return !error;}
+  fields.forEach(el=>{el.addEventListener('blur',()=>validate(el));el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')validate(el);if(!sending)status.textContent='';});});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(sending)return;
+    let valid=true;fields.forEach(el=>{if(!validate(el))valid=false;});
+    if(!valid){form.querySelector('[aria-invalid=true]')?.focus();return;}
+    const data=new FormData(form);
+    data.set('subject','[포트폴리오 문의] '+data.get('service')+' — '+data.get('name'));
+    sending=true;button.disabled=true;button.textContent='전송 중…';form.setAttribute('aria-busy','true');status.textContent='문의 내용을 전송하고 있습니다.';
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
+    try{
+      const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
+      if(!response.ok)throw new Error('Submission failed');
+      form.reset();fields.forEach(el=>el.removeAttribute('aria-invalid'));
+      status.textContent='문의가 접수되었습니다. 남겨주신 이메일로 답변드리겠습니다.';
+    }catch(error){
+      status.textContent=error.name==='AbortError'?'응답이 지연되어 접수 여부를 확인하지 못했습니다. 잠시 후 다시 확인하거나 '+CONTACT_EMAIL+'으로 문의해 주세요.':'문의 전송에 실패했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도하거나 '+CONTACT_EMAIL+'으로 직접 보내 주세요.';
+    }finally{
+      clearTimeout(timeout);sending=false;button.disabled=false;button.textContent='Send Message ↗';form.removeAttribute('aria-busy');
+    }
+  });
+}
 let pendingScroll=false;function updateScroll(){pendingScroll=false;document.querySelector('.header').classList.toggle('is-scrolled',scrollY>20);if(!reduceMotion.matches){main.querySelectorAll('[data-parallax]').forEach(img=>{const rect=img.parentElement.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight){const n=(innerHeight/2-rect.top-rect.height/2)/innerHeight;img.style.setProperty('--parallax',Math.max(-22,Math.min(22,n*32))+'px');}});}for(const {el,chars}of reading){const rect=el.getBoundingClientRect();const progress=reduceMotion.matches?1:Math.max(0,Math.min(1,(innerHeight*.92-rect.top)/(innerHeight*.42+rect.height)));chars.forEach((c,i)=>c.classList.toggle('is-lit',i/chars.length<progress));}}
 addEventListener('scroll',()=>{if(!pendingScroll){pendingScroll=true;requestAnimationFrame(updateScroll);}},{passive:true});addEventListener('resize',updateScroll);
 const cursor=document.querySelector('.project-cursor');let pointer={x:0,y:0},cursorPoint={x:0,y:0},cursorRAF=0;
