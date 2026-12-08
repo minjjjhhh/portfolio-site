@@ -1,0 +1,6 @@
+SB Aggro Medium (SB 어그로 M)
+Copyright: SANDBOX NETWORK
+Webfont source: https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff
+Designer/distributor information and license: https://www.sandollcloud.com/free-font/16929/get-started
+Official distributor: https://sandbox.co.kr/
+Included for use as the display typeface selected by the portfolio owner in Figma.
