@@ -7,6 +7,9 @@
 .case-intro>.work-description,.movera>.section:first-child>.work-description,.gallery-intro .gallery-lead{font-weight:400;letter-spacing:-.01em;line-height:1.2}
 .detail-meta dd{font-weight:600}
 .gallery-figure h3{line-height:1.1}
+/* Match the landscape covers so their brand names retain both edges. */
+.work-section .project-visual{height:auto;max-height:none;aspect-ratio:16/9}
+.work-section :is([data-project=oliveyoung],[data-project=ithinkso]) .project-image{transform:none}
 /* Shared compact contact: preserve the live form, validation and privacy note. */
 .contact-section{padding-block:32px;gap:24px}
 .contact-profile{min-height:0;gap:8px;align-self:start}
