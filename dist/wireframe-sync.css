@@ -1,0 +1,20 @@
+/* Latest Day48 typography and shared footer, including the About route. */
+@font-face{font-family:Michroma;src:url('assets/Michroma-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+.footer-name{font-family:Michroma,sans-serif;font-weight:400;letter-spacing:-.01em}
+.footer-letters{font-family:inherit;font-weight:inherit}
+.contact-details,.contact-details a{color:#75a5ce}
+.about-profile-picture{display:block;min-width:0}
+.case-intro>.work-description,.movera>.section:first-child>.work-description,.gallery-intro .gallery-lead{font-weight:400;letter-spacing:-.01em;line-height:1.2}
+.detail-meta dd{font-weight:600}
+.gallery-figure h3{line-height:1.1}
+@media(min-width:1101px) and (max-width:1440px){
+ .detail-meta dd,.case-intro .detail-meta dd{font-size:22px}
+ .featured [data-project=oliveyoung] h3,.featured [data-project=ithinkso] h3{font-size:40px}
+}
+@media(max-width:700px){
+ .about-profile-picture{order:-1;align-self:flex-start;max-width:100%}
+ .about-profile-photo{width:268px;height:284px;max-width:100%;object-fit:cover}
+ .footer-name{font-size:11vw;line-height:1.4}
+ .footer-bottom{display:flex;flex-direction:column;align-items:flex-start}
+ .case-intro>.work-description,.movera>.section:first-child>.work-description,.gallery-intro .gallery-lead{line-height:1.4}
+}

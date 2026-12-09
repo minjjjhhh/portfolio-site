@@ -5,13 +5,13 @@
 .featured .project-visual{height:auto;aspect-ratio:1264/400}
 .featured .project-card .project-image{object-position:center}
 .work-section [data-project=oliveyoung] .project-image,
-.work-section [data-project=ithinkso] .project-image{object-fit:contain}
+.work-section [data-project=ithinkso] .project-image{object-fit:cover}
 .project-card.is-pending{opacity:1}
 .project-card.is-pending .project-visual{background:var(--surface);color:var(--muted)}
 .project-card.is-pending .project-link{color:var(--muted)}
 .project-card.is-pending:hover .project-info h3{color:inherit}
 .project-card.is-pending:hover .project-link{background:var(--surface);color:var(--muted)}
-.case-intro>.work-description{font-size:48px;font-weight:600;line-height:1.2;color:var(--muted)}
+.case-intro>.work-description{font-size:40px;font-weight:400;line-height:1.2;color:var(--muted)}
 .case-intro .detail-meta dd{font-size:clamp(18px,1.667vw,24px);word-break:keep-all;overflow-wrap:anywhere}
 .case-intro .work-title{overflow-wrap:anywhere}
 .case-summary{display:flex;flex-direction:column;gap:16px}

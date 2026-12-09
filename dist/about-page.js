@@ -63,7 +63,7 @@ function aboutPage(){
           <p class="about-profile-description">상품을 직접 촬영하고 콘텐츠를 만들었던 경험,<br>매장 운영의 기준을 정리하고 전달했던 경험을 바탕으로 디자인을 배우고 있습니다.</p>
           <div class="about-identity"><h2>민지혜</h2><p class="about-english">MIN JIHYE</p><p class="about-job">브랜드·디지털 콘텐츠 디자인</p><a class="about-english" href="mailto:minjjjhhh@gmail.com">minjjjhhh@gmail.com</a></div>
         </div>
-        <img class="about-profile-photo" src="assets/about-profile.png" width="376" height="483" alt="디자이너 민지혜 프로필 사진" fetchpriority="high">
+        <picture class="about-profile-picture"><source media="(max-width:700px)" srcset="assets/about-profile-mobile-20261209.png"><img class="about-profile-photo" src="assets/about-profile-20261209.png" width="376" height="483" alt="디자이너 민지혜 프로필 사진" fetchpriority="high"></picture>
       </div>
       <button type="button" class="about-pdf" disabled>이력서 · 자기소개서 PDF 준비 중</button>
     </section>
@@ -81,5 +81,5 @@ function aboutPage(){
       <p class="about-statement-intro">익숙한 업무를 더 쉽게 수행하도록 정리해 온 경험을 바탕으로,<br>이제는 목적에 맞는 시각 표현을 배우고 있습니다.</p>
       <div class="about-essays">${ABOUT_ENTRIES.slice(7).map(item=>entry(item)).join('')}</div>
     </section>
-  </article>${contact()}<footer class="about-footer"><p>© 2026 Min Jihye</p><p>DESIGNING BRANDS</p></footer>`;
+  </article>${contact()}${footer()}`;
 }

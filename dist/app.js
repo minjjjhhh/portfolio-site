@@ -128,7 +128,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]'
 window.addEventListener('popstate',()=>go(location.hash||'#home',true));
 window.addEventListener('hashchange',()=>go(location.hash||'#home',true));
 const dialog=document.querySelector('dialog');dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 서비스 선택 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요. 프로젝트 비주얼 및 일부 문구는 피그마 와이어프레임의 자리표시자입니다.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
+function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 서비스 선택 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
 function initForm(){
   const form=main.querySelector('.contact-form');if(!form)return;
   const fields=[...form.querySelectorAll('input,select,textarea')];
@@ -168,6 +168,18 @@ function initFooterMotion(){
   const name=main.querySelector('.footer-name');
   if(!name)return;
   const letters=[...name.querySelectorAll('.footer-letter')];
+  // Fit the wide Michroma lettering without stretching it or clipping on mobile.
+  const line=name.querySelector('.footer-letters');
+  const fit=()=>{
+    if(!name.isConnected){observer.disconnect();return;}
+    const desired=parseFloat(getComputedStyle(name).fontSize);
+    line.style.fontSize=desired+'px';
+    const natural=letters.reduce((sum,letter)=>sum+letter.getBoundingClientRect().width,0);
+    if(natural>name.clientWidth)line.style.fontSize=(desired*name.clientWidth/natural*.995)+'px';
+  };
+  const observer=new ResizeObserver(fit);
+  observer.observe(name);
+  document.fonts.ready.then(fit);
   let frame=0,point=null;
   const reset=()=>{point=null;cancelAnimationFrame(frame);frame=0;letters.forEach(c=>{c.style.removeProperty('transform');c.style.removeProperty('color');});};
   const paint=()=>{frame=0;if(!point||reduceMotion.matches)return;
