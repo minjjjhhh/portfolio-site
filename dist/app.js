@@ -63,7 +63,16 @@ function landing() {
     </section>
     <section class="section featured" id="work" aria-labelledby="work-title"><a class="section-heading reveal" href="#/work"><h2 id="work-title" class="roll">FEATURED PROJECTS</h2><p>브랜드 기획부터 디지털 디자인까지, 다양한 프로젝트를 소개합니다.</p></a><div class="project-grid">${projects.map((p,i)=>projectCard(p,i)).join('')}</div></section>
     <section class="section" id="services" aria-labelledby="services-title"><div class="section-heading reveal"><h2 id="services-title">What I Do</h2><p>UI·브랜딩부터 웹·모바일 제품의 전체 디자인까지</p></div><div class="service-grid">${services.map(([title,tags,desc],i)=>`<article class="service-card reveal" style="--delay:${i%2*.1}s"><div class="service-visual"><img src="assets/${images[i]}.png" width="${i===1?1672:1536}" height="${i===1?941:1024}" loading="lazy" alt="${escapeHTML(title)} 디자인 작업 이미지" data-parallax></div><h3>${escapeHTML(title)}</h3><div class="service-detail"><div class="tags">${tags.map(t=>`<span class="tag"><img src="assets/check.svg" width="24" height="24" alt="">${escapeHTML(t)}</span>`).join('')}</div><p>${escapeHTML(desc)}</p></div></article>`).join('')}</div></section>
-    <section class="section about-section" id="about" aria-labelledby="about-title"><h2 class="reveal" id="about-title">About me</h2><p class="about-intro">일상의 경험을 더 나은 디자인으로 연결하는<br> BX 디자이너입니다.</p><div class="about-split"><div class="portrait reveal"><img src="assets/about.png" width="1536" height="1024" loading="lazy" alt="노트북으로 디자인 작업 중인 지혜" data-parallax></div><div class="about-statement"><p class="about-body">브랜드와 사용자를 이해하고,<br> 문제를 발견해 기획과<br> 디자인으로 풀어내는 과정을 좋아합니다.<br> <br> 브랜드의 방향을 고민하는 일부터<br> 웹·모바일 화면까지, 사람들이 더 쉽고,<br> 더 즐겁게 경험할 수 있는<br> 디자인을 만들고자 합니다.</p><a class="cta roll upper reveal" href="#contact">Get in Touch ↗</a></div></div></section>${contact()}${footer()}`;
+    <section class="home-about-section" id="about" aria-label="민지혜 소개">
+      <div class="home-about-banner">
+        <div class="home-about-identity">
+          <img class="home-about-avatar" src="assets/home-about-avatar-20261211.png" width="240" height="240" loading="lazy" alt="민지혜 프로필 사진">
+          <h2 class="home-about-name">민지혜 (Min Jihye)</h2>
+          <ul class="home-about-tags" aria-label="디자인 분야"><li>BX Design</li><li>UI/UX</li><li>Web</li></ul>
+        </div>
+        <a class="home-about-button roll" href="#/about">ABOUT ME ↗</a>
+      </div>
+    </section>${contact()}${footer()}`;
 }
 
 function work() {
