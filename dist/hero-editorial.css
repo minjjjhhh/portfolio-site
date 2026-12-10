@@ -22,7 +22,7 @@ body[data-page=home] .header:not(.is-scrolled){background:transparent;backdrop-f
 }
 @media(max-width:768px){
  .hero--editorial{height:auto;min-height:0;padding:104px 24px calc(100vw * 778 / 2021 + 24px);gap:20px;justify-content:flex-start;background:#f1e8db}
- .hero--editorial .hero-background{inset:auto -1px -1px auto;width:calc(100% + 2px);height:auto;object-fit:contain;object-position:center bottom;animation:none;mask-image:linear-gradient(to bottom,transparent,#000 28%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28%)}
+ .hero--editorial .hero-background{inset:auto 0 -1px;width:100%;height:auto;object-fit:cover;object-position:center bottom;animation:none;mask-image:linear-gradient(to bottom,transparent,#000 28%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28%)}
  .hero--editorial .hero-shade{display:none}
  .hero-content{gap:24px}
  .hero--editorial .hero-name{font-size:clamp(48px,16.5vw,96px);line-height:1.08}
