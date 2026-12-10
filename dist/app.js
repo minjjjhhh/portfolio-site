@@ -39,7 +39,8 @@ function contact() {
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="이메일을 입력해 주세요" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
       <div class="field"><label for="service">Service · 서비스 선택</label><select id="service" name="service" required aria-describedby="service-error"><option value="">서비스 선택</option><option>채용 문의</option>${services.map(s=>`<option>${escapeHTML(s[0])}</option>`).join('')}<option>Other</option></select><p class="field-error" id="service-error"></p></div>
       <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="함께 나누고 싶은 이야기를 남겨주세요" required maxlength="4000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error"></p></div>
-      <button class="cta" type="submit">Send Message ↗</button><p class="form-note">입력하신 이름·이메일·문의 내용은 Formspree를 통해 전달되며, 문의 답변에 사용됩니다.</p><p class="form-status" role="status" aria-live="polite"></p>
+      <div class="contact-security"><div class="contact-captcha"></div><p class="captcha-status" role="status" aria-live="polite"></p></div>
+      <button class="cta" type="submit">Send Message ↗</button><p class="form-note">입력하신 이름·이메일·문의 내용은 Formspree를 통해 전달되며, 문의 답변에 사용됩니다. 스팸 방지를 위해 Cloudflare Turnstile을 사용합니다.</p><p class="form-status" role="status" aria-live="polite"></p>
     </form></div></section>`;
 }
 
@@ -128,9 +129,10 @@ const dialog=document.querySelector('dialog');dialog.querySelector('.dialog-clos
 function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 서비스 선택 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
 function initForm(){
   const form=main.querySelector('.contact-form');if(!form)return;
-  const fields=[...form.querySelectorAll('input,select,textarea')];
+  const fields=[...form.querySelectorAll('input[required],select[required],textarea[required]')];
   const status=form.querySelector('.form-status');
   const button=form.querySelector('[type=submit]');
+  const security=ContactSecurity.bind(form);
   let sending=false;
   function validate(el){let error='';if(!el.value.trim())error=el.name==='service'?'서비스를 선택해 주세요.':'내용을 입력해 주세요.';else if(el.type==='email'&&!el.validity.valid)error='올바른 이메일 주소를 입력해 주세요.';el.setAttribute('aria-invalid',String(!!error));form.querySelector('#'+el.id+'-error').textContent=error;return !error;}
   fields.forEach(el=>{el.addEventListener('blur',()=>validate(el));el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')validate(el);if(!sending)status.textContent='';});});
@@ -138,7 +140,10 @@ function initForm(){
     e.preventDefault();if(sending)return;
     let valid=true;fields.forEach(el=>{if(!validate(el))valid=false;});
     if(!valid){form.querySelector('[aria-invalid=true]')?.focus();return;}
+    const token=security.getToken();
+    if(!token){status.textContent='스팸 방지 확인을 완료한 뒤 다시 전송해 주세요.';return;}
     const data=new FormData(form);
+    data.set('cf-turnstile-response',token);
     data.set('subject','[포트폴리오 문의] '+data.get('service')+' — '+data.get('name'));
     sending=true;button.disabled=true;button.textContent='전송 중…';form.setAttribute('aria-busy','true');status.textContent='문의 내용을 전송하고 있습니다.';
     const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
@@ -150,7 +155,7 @@ function initForm(){
     }catch(error){
       status.textContent=error.name==='AbortError'?'응답이 지연되어 접수 여부를 확인하지 못했습니다. 잠시 후 다시 확인하거나 '+CONTACT_EMAIL+'으로 문의해 주세요.':'문의 전송에 실패했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도하거나 '+CONTACT_EMAIL+'으로 직접 보내 주세요.';
     }finally{
-      clearTimeout(timeout);sending=false;button.disabled=false;button.textContent='Send Message ↗';form.removeAttribute('aria-busy');
+      clearTimeout(timeout);security.reset();sending=false;button.disabled=false;button.textContent='Send Message ↗';form.removeAttribute('aria-busy');
     }
   });
 }
