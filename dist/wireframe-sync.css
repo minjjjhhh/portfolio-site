@@ -74,6 +74,7 @@
 
 /* Small display fixes: cover subpixel seams and keep utilities clear of footer copy. */
 .hero--editorial .hero-background{display:block;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none}
+@media(max-width:700px){.hero--editorial .hero-background{inset:auto -1px -1px auto;height:auto}}
 .footer-bottom{padding-inline-end:80px;flex-wrap:wrap}
 .about-statement{align-items:flex-start;text-align:left}
 .about-statement>.about-body{padding-inline:0;line-height:1.5}

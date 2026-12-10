@@ -21,9 +21,9 @@ body[data-page=home] .header:not(.is-scrolled){background:transparent;backdrop-f
  .hero--editorial .hero-description{font-size:23px}
 }
 @media(max-width:700px){
- .hero--editorial{height:560px;min-height:560px;padding:144px 24px 40px}
- .hero--editorial .hero-background{object-position:65% center}
- .hero--editorial .hero-shade{background:linear-gradient(90deg,rgba(247,247,245,.72),rgba(247,247,245,.12))}
+ .hero--editorial{height:auto;min-height:0;padding:112px 24px calc(100vw * 778 / 2021 + 24px);gap:24px;justify-content:flex-start;background:#f1e8db}
+ .hero--editorial .hero-background{inset:auto -1px -1px auto;width:calc(100% + 2px);height:auto;object-fit:contain;object-position:center bottom;animation:none;mask-image:linear-gradient(to bottom,transparent,#000 28%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28%)}
+ .hero--editorial .hero-shade{display:none}
  .hero-content{gap:32px}
  .hero--editorial .hero-name{font-size:clamp(48px,16.5vw,116px);line-height:1.08}
  .hero--editorial .hero-description{font-size:21px;line-height:1.6}
