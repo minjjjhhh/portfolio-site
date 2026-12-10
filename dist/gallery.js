@@ -33,9 +33,9 @@ const MOVA_GALLERY = {
   "imgHero01": {
     "key": "imgHero01",
     "fit": "cover",
-    "file": "a087d.png",
+    "file": "hero-collection-corrected-20261211.png",
     "width": 1920,
-    "height": 1080,
+    "height": 1079,
     "title": "01 / 웹 히어로 배너",
     "alt": "벽돌 건물 앞의 MOVA 의류를 입은 두 모델과 브랜드 문구가 있는 웹 히어로 배너",
     "description": "두 모델의 착장과 브랜드 메시지를 결합해 웹 랜딩의 첫인상을 구성했습니다."
@@ -303,7 +303,8 @@ function renderMovaGallery() {
     </section>
     <section class="gallery-section">${galleryHeading('APPLICATIONS','콘텐츠와 디지털 접점')}
       <div class="gallery-row">${galleryFigure('img11Detail','gallery-square')}${galleryFigure('img11Sns','gallery-square')}</div>
-      <div class="gallery-row">${galleryFigure('img114Poster','gallery-poster')}<div class="gallery-stack">${galleryFigure('imgImage16')}${galleryFigure('img169Web02')}</div></div>
+      ${galleryFigure('img114Poster','gallery-poster application-poster')}
+      <div class="gallery-row">${galleryFigure('imgImage16')}${galleryFigure('img169Web02')}</div>
       ${galleryFigure('imgHero02','gallery-end')}
     </section>
   </article>`;

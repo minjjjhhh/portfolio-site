@@ -9,7 +9,7 @@ const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const graphemes=s=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(s)].map(s=>s.segment):Array.from(s);
 const projects = [
   {slug:'mova',name:'MOVA',year:'2026',field:'브랜드 디자인 · 웹 디자인',description:'패션 브랜드 아이덴티티 및 웹·모바일 디자인',workDescription:'브랜드 기획 · UI/UX 디자인',tools:'Figma · AI 이미지 생성 도구',landingImage:'mova-landing.png',workImage:'mova-work.png',categories:['Branding','UI/UX Design','Website Design']},
-  {slug:'movera',name:'MOVERA',year:'2026',field:'BX 디자인 · UX 리서치',description:'SPA 패션 브랜드 기획 및 랜딩페이지 콘셉트',workDescription:'브랜드 기획',tools:'Figma · AI',landingImage:'movera-landing.png',workImage:'movera-work.png',categories:['Branding','Strategy & Research']},
+  {slug:'movera',name:'MOVERA',year:'2026',field:'BX 디자인 · UX 리서치',description:'SPA 패션 브랜드 기획 및 랜딩페이지 콘셉트',workDescription:'브랜드 기획',tools:'Figma · ChatGPT(Work)',landingImage:'movera-landing.png',workImage:'movera-work.png',categories:['Branding','Strategy & Research']},
   {slug:'oliveyoung',name:'OLIVE YOUNG · SKINSCAN',caseTitle:'OLIVE YOUNG',year:'2026',field:'UI/UX 디자인',description:'기능 발견·진입 경험 개선',tools:'Figma · ChatGPT(Work)',landingImage:'oliveyoung-cover.png',workImage:'oliveyoung-cover.png',categories:['UI/UX Design','Strategy & Research'],intro:"고객의 목소리를 바탕으로, 피부 분석 서비스 ‘스킨스캔’을<br>더 쉽게 발견하고 이용하도록 제안한 UX/UI 리디자인 프로젝트",meta:[['PROJECT','VOC 기반 UX/UI 리디자인'],['MY ROLE','배너 기획 · 시안 보완'],['RESEARCH','팀 VOC 66건 · 설문 22명'],['OUTPUT','홈 메인·띠배너 시안']]},
   {slug:'ithinkso',name:'ITHINKSO',year:'2026',field:'브랜딩 · 웹 디자인',description:'리브랜딩 · 공식몰 리디자인',tools:'Figma · ChatGPT(Work) · Midjourney',landingImage:'ithinkso-cover.png',workImage:'ithinkso-cover.png',categories:['Branding','UI/UX Design','Website Design','Strategy & Research'],intro:"아이띵소의 브랜드 방향성을 정리하고,<br>비주얼 콘텐츠와 공식 온라인몰을 새롭게 제안한 리브랜딩 프로젝트",meta:[['PROJECT','리브랜딩 · 공식몰 리디자인'],['MY ROLE','목업 · SNS · AI 이미지'],['RESEARCH','팀 설문 37명 · 후기 115건'],['OUTPUT','목업 · SNS 콘텐츠 시안']]},
   {slug:'dadok',name:'DADOK · 다독',year:'2026',field:'브랜딩 · UI/UX 디자인',description:'도서 대여·독서 기록 서비스',tools:'Figma · ChatGPT(Work)',categories:['Branding','UI/UX Design'],pending:true}
@@ -21,13 +21,13 @@ function media(label, extra='') {
 
 function projectCard(p, i, work=false) {
   const name=work?p.name:(p.landingName||p.name);
-  const href=work?`#/work/${p.slug}`:'#/work';
+  const href=`#/work/${p.slug}`;
   const image=work?p.workImage:p.landingImage;
   const pendingDetails=!!p.pending;
-  const body=`<div class="project-visual${image?' has-image':''}${p.slug==='mova'?' mova-visual':''}" ${pendingDetails?'':`data-cursor="${work?'View Project ↗':'View Work ↗'}"`}>${image?`<img class="project-image" src="assets/${image}" loading="lazy" alt="${name} ${work?'프로젝트 대표 표지':'브랜드 비주얼'}">${p.slug==='mova'?'<div class="project-image-shade" aria-hidden="true"></div>':''}`:'<span class="placeholder-label">준비 중 · COMING SOON</span>'}${p.pending?'':`<div class="marquee" aria-hidden="true"><div class="marquee-track">${Array.from({length:8},()=>`<span>${name} · ${p.year} ·</span>`).join('')}</div></div>`}</div>
+  const body=`<div class="project-visual${image?' has-image':''}${p.slug==='mova'?' mova-visual':''}" ${pendingDetails?'':`data-cursor="View Project ↗"`}>${image?`<img class="project-image" src="assets/${image}" loading="lazy" alt="${name} ${work?'프로젝트 대표 표지':'브랜드 비주얼'}">${p.slug==='mova'?'<div class="project-image-shade" aria-hidden="true"></div>':''}`:'<span class="placeholder-label">준비 중 · COMING SOON</span>'}${p.pending?'':`<div class="marquee" aria-hidden="true"><div class="marquee-track">${Array.from({length:8},()=>`<span>${name} · ${p.year} ·</span>`).join('')}</div></div>`}</div>
     <div class="project-info"><h3>${name}</h3><div class="project-meta"><span>${p.field}</span><span>${work?(p.workDescription||p.description):p.description}</span>${work?'</div><div class="project-meta">':''}<span>${p.tools}</span><span>${p.year}</span><span class="project-link">${pendingDetails?'진행 중 · 준비 중':work?'상세 보기 ↗':'프로젝트 상세 보기 ↗'}</span></div></div>`;
   const attrs=`class="project-card reveal${pendingDetails?' is-pending':''}" data-project="${p.slug}" style="--delay:${i%2*.1}s"`;
-  return pendingDetails?`<article ${attrs} aria-label="${name} 준비 중">${body}</article>`:`<a ${attrs} href="${href}" aria-label="${name} ${work?'프로젝트 상세 보기':'Work 페이지 보기'}">${body}</a>`;
+  return pendingDetails?`<article ${attrs} aria-label="${name} 준비 중">${body}</article>`:`<a ${attrs} href="${href}" aria-label="${name} 프로젝트 상세 보기">${body}</a>`;
 }
 
 function contact() {
@@ -45,7 +45,7 @@ function contact() {
 }
 
 function footer() {
-  return `<footer class="footer"><div class="footer-name reveal" aria-label="Jihye Minⓜ"><span class="footer-letters" aria-hidden="true">${graphemes('Jihye Minⓜ').map(c=>`<span class="footer-letter${c==='ⓜ'?' footer-mark':''}">${c===' '?'&nbsp;':escapeHTML(c)}</span>`).join('')}</span></div><div class="footer-bottom"><p>Designed by <strong>MinJihye</strong></p><p><button type="button" class="roll" data-info="privacy">Privacy Policy</button> · <button type="button" class="roll" data-info="terms">Terms & Conditions</button></p><p><strong>© 2026</strong> All rights reserved</p></div></footer>`;
+  return `<footer class="footer"><div class="footer-name" aria-label="Jihye Minⓜ"><span class="footer-letters" aria-hidden="true">${graphemes('Jihye Minⓜ').map(c=>`<span class="footer-letter${c==='ⓜ'?' footer-mark':''}">${c===' '?'&nbsp;':escapeHTML(c)}</span>`).join('')}</span></div><div class="footer-bottom"><p>Designed by <strong>MinJihye</strong></p><p><button type="button" class="roll" data-info="privacy">Privacy Policy</button> · <button type="button" class="roll" data-info="terms">Terms & Conditions</button></p><p><strong>© 2026</strong> All rights reserved</p></div></footer>`;
 }
 
 function landing() {

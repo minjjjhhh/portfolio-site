@@ -61,7 +61,7 @@ function aboutPage(){
         <div class="about-profile-copy"><p class="about-label">ABOUT / MIN JIHYE</p>
           <h1 id="profile-title">매장에서 디자인으로 온<br>민지혜입니다.</h1>
           <p class="about-profile-description">매장에서는 운영과 직원 교육을, 온라인 판매 업무에서는 상품 이미지 제작을 맡았습니다.<br>오즈코딩스쿨 디자인 부트캠프를 수료하고 디자인 직무로 취업을 준비하고 있습니다.</p>
-          <div class="about-identity"><h2>민지혜</h2><p class="about-english">MIN JIHYE</p><p class="about-job">브랜드·디지털 콘텐츠 디자인</p><a class="about-english" href="mailto:mmmmmmjh@naver.com">mmmmmmjh@naver.com</a></div>
+          <div class="about-identity"><h2>민지혜</h2><p class="about-english">MIN JIHYE</p><p class="about-job">브랜드·디지털 콘텐츠 디자인</p><a class="about-english" href="mailto:minjjjhhh@gmail.com">minjjjhhh@gmail.com</a></div>
         </div>
         <picture class="about-profile-picture"><source media="(max-width:700px)" srcset="assets/about-profile-mobile-clean-20261209.png"><img class="about-profile-photo" src="assets/about-profile-clean-20261209.png" width="376" height="483" alt="디자이너 민지혜 프로필 사진" fetchpriority="high"></picture>
       </div>

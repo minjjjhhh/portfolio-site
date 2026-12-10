@@ -134,7 +134,7 @@ const PORTFOLIO_PAGES = {
       "alt": "올리브영 스킨스캔 22페이지: 팀 결과물: 스크롤 중 플로팅 인터랙션"
     },
     {
-      "src": "assets/oliveyoung/page-23.webp",
+      "src": "assets/oliveyoung/page-23-corrected-20261211.png",
       "width": 1896,
       "height": 1064,
       "alt": "올리브영 스킨스캔 23페이지: 스킨스캔의 발견·이해·선택 경험 구조"
@@ -146,7 +146,7 @@ const PORTFOLIO_PAGES = {
       "alt": "올리브영 스킨스캔 24페이지: 팀 결과물: 홈 진입 화면"
     },
     {
-      "src": "assets/oliveyoung/page-25.webp",
+      "src": "assets/oliveyoung/page-25-corrected-20261211.png",
       "width": 1896,
       "height": 1064,
       "alt": "올리브영 스킨스캔 25페이지: 팀 결과물: 서비스 메뉴 화면"
@@ -158,7 +158,7 @@ const PORTFOLIO_PAGES = {
       "alt": "올리브영 스킨스캔 26페이지: 팀 결과물: 피부 정보 콘텐츠 화면"
     },
     {
-      "src": "assets/oliveyoung/page-27.webp",
+      "src": "assets/oliveyoung/page-27-corrected-20261211.png",
       "width": 1896,
       "height": 1064,
       "alt": "올리브영 스킨스캔 27페이지: 팀 결과물: 진단과 결과 활용 허브"
@@ -244,7 +244,7 @@ const PORTFOLIO_PAGES = {
       "alt": "아이띵소 리브랜딩 11페이지: 제품 디테일과 브랜드 라벨 이미지"
     },
     {
-      "src": "assets/ithinkso/page-12.webp",
+      "src": "assets/ithinkso/page-12-corrected-20261211.png",
       "width": 1896,
       "height": 3145,
       "alt": "아이띵소 리브랜딩 12페이지: 공식몰 메인 페이지 디자인"
