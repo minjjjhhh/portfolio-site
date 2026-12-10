@@ -71,3 +71,12 @@
  .footer-bottom{display:flex;flex-direction:column;align-items:flex-start}
  .case-intro>.work-description,.movera>.section:first-child>.work-description,.gallery-intro .gallery-lead{line-height:1.4}
 }
+
+/* Small display fixes: cover subpixel seams and keep utilities clear of footer copy. */
+.hero--editorial .hero-background{display:block;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none}
+.footer-bottom{padding-inline-end:80px;flex-wrap:wrap}
+.about-statement{align-items:flex-start;text-align:left}
+.about-statement>.about-body{padding-inline:0;line-height:1.5}
+.reveal{transform:translateY(14px);filter:none;transition:opacity .45s var(--ease),transform .5s var(--ease)}
+@media(max-width:700px){.footer-bottom{padding-inline-end:66px}.about-statement>.about-body{line-height:1.65}}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none}}

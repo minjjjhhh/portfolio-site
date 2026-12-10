@@ -23,12 +23,14 @@ test('late script loading renders only the current route and reuses one script',
   s.bind(oldForm);oldForm.isConnected=false;
   const current=s.bind(newForm);
   assert.equal(s.scripts.length,1);
+  assert.match(newForm.message.textContent,/불러오는 중/);
   s.window.turnstile=s.api;s.scripts[0].onload();await settle();
   assert.equal(s.renders.length,1);
   assert.equal(s.renders[0].el,newForm.container);
   assert.equal(s.renders[0].options.sitekey,'0x4AAAAAAGpTZdSOEkEDVmm8');
   assert.equal(s.renders[0].options.size,'flexible');
   assert.equal(current.getToken(),'');
+  assert.equal(newForm.message.textContent,'','loading copy clears before the visitor verifies');
   s.renders[0].options.callback('verified-token');assert.equal(current.getToken(),'verified-token');
   s.renders[0].options['expired-callback']();assert.equal(current.getToken(),'');
   s.renders[0].options.callback('fresh-token');current.reset();

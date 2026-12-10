@@ -31,6 +31,8 @@ const ContactSecurity=(()=>{
       try{
         const api=await load();
         if(destroyed||!form.isConnected)return;
+        // The script is ready; verification has its own widget and error states.
+        show('');
         widget=api.render(container,{
           sitekey,theme:'light',size:container.clientWidth<300?'compact':'flexible',language:'ko',action:'contact',
           callback:value=>{if(!destroyed&&form.isConnected){token=value;show('');}},
