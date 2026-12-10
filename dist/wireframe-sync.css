@@ -101,6 +101,10 @@
 /* Mobile titles wrap within their cards; the utility button stays compact. */
 @media(max-width:768px){
  .project-card,.project-info{min-width:0;max-width:100%}
+ /* Keep copy at least 8px left of the floating control's 48px edge zone. */
+ .project-info{padding-inline:32px}
+ .service-card>h3,.service-detail{padding-inline-end:32px}
+ .service-card>h3,.service-detail p{word-break:keep-all;overflow-wrap:break-word}
  .project-info h3,.featured .project-info h3{max-width:100%;font-size:24px;line-height:1.3;white-space:normal;word-break:normal;overflow-wrap:break-word}
  .case-back-top{width:36px;height:36px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 1px 2px 3px #132f4512,inset -1px -1px 2px #ffffffa6}
  .case-back-top:hover{background:rgba(255,255,255,.8)}
