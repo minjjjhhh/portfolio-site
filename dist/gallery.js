@@ -8,7 +8,7 @@ const MOVA_GALLERY = {
     "height": 1024,
     "title": "01 / 절제된 데일리웨어",
     "alt": "절제된 데일리웨어",
-    "description": "차분한 컬러와 담백한 스타일링으로 일상적인 브랜드 인상을 만듭니다."
+    "description": "튀는 색 대신 차분한 톤으로 매일 손이 가는 옷을 담았습니다."
   },
   "imgMoodImage02": {
     "key": "imgMoodImage02",
@@ -18,7 +18,7 @@ const MOVA_GALLERY = {
     "height": 1402,
     "title": "02 / 편안한 소재",
     "alt": "편안한 소재",
-    "description": "부드러운 원단의 결과 따뜻한 색감으로 편안한 착용 경험을 전달합니다."
+    "description": "원단 질감과 따뜻한 색감이 그대로 보이게 톤을 맞췄습니다."
   },
   "imgMoodImage03": {
     "key": "imgMoodImage03",
@@ -67,7 +67,7 @@ const MOVA_GALLERY = {
     "width": 1536,
     "height": 1024,
     "title": "04 / 의류 목업",
-    "alt": "아이보리, 베이지, 파란색, 남색 맨투맨 네 벌에 MOVA 워드마크가 적용된 의류 목업",
+    "alt": "아이보리, 베이지, 파란색, 네이비 맨투맨에 MOVA 워드마크가 적용된 의류 목업",
     "description": "서로 다른 색상의 맨투맨에 로고를 적용해 활용 범위를 보여줍니다."
   },
   "imgMockupGift": {
@@ -77,7 +77,7 @@ const MOVA_GALLERY = {
     "width": 2896,
     "height": 2172,
     "title": "05 / 패키지 목업",
-    "alt": "MOVA 모노그램과 모자 그림이 반복된 포장지로 감싼 선물 상자와 브랜드 행택 목업",
+    "alt": "MOVA 모노그램과 모자 그림이 반복된 포장지의 선물 상자와 브랜드 행택 목업",
     "description": "모노그램과 모자 심볼을 포장지와 행택에 적용했습니다."
   },
   "imgMockupLabel": {
