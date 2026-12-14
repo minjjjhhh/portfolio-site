@@ -1,45 +1,34 @@
-# Day48 · Jihye Min Portfolio
+# Jihye Min Portfolio
 
-Figma의 Day48_이미지자산얹기 페이지에 있는 day48_Landing, day48_work, day48_MOVA_Visual_Gallery, day48_Case Study_work_MOVERA를 구현한 정적 웹사이트입니다.
+Figma 작업대의 Home, Work, About와 프로젝트 상세를 구현한 정적 웹사이트입니다. `dist/`를 Cloudflare Pages에 배포합니다.
 
-## 파일
+## 페이지
 
-- `dist/index.html`: 기본 HTML과 공통 메뉴
-- `dist/app.js`: 네 화면의 콘텐츠, 페이지 이동, 필터, 문의 검증 및 인터랙션
-- `dist/styles.css`: 기존 포트폴리오의 공통 스타일과 모션
-- `dist/refinements.css`: 수정된 CO 화면과 반응형 스타일
-- `dist/assets/`: Figma 원본 이미지, 아이콘 및 Paperlogy 글꼴
+- Home: `#home`
+- Work: `#/work`
+- About: `#/about`
+- MOVA: `#/work/mova`
+- MOVERA: `#/work/movera`
+- 올리브영 개인 작업 9장: `#/work/oliveyoung`
+- 올리브영 팀 발표 29장: `#/work/oliveyoung/team`
+- 아이띵소 개인 작업 22장: `#/work/ithinkso`
+- 아이띵소 팀 발표 23장: `#/work/ithinkso/team`
 
-## 로컬 실행
+Home·Work·About의 프로젝트 링크는 개인 작업을 먼저 엽니다. 개인·팀 자료는 상세 상단과 하단 버튼으로 오갈 수 있습니다. 장표는 기존 이미지 확대 보기에서 이전·다음 이동, 확대 및 드래그를 지원합니다. 다독은 준비 중 카드로 유지합니다.
 
-프로젝트 폴더에서 `python3 -m http.server 4173 --directory dist`를 실행하고 `http://localhost:4173`을 엽니다.
+## 실행과 검증
 
-## 페이지 흐름
+```sh
+python3 -m http.server 4173 --directory dist
+node --test tests/*.test.cjs
+```
 
-1. Landing `#home`의 대표 프로젝트 → Work `#/work`
-2. Work의 MOVA → `#/work/mova`
-3. Work의 MOVERA → `#/work/movera`
-4. 공통 메뉴 About → Landing의 소개, Contact → 현재 화면의 문의 영역
-5. 상세 화면 하단에서 전체 작업 또는 다른 프로젝트로 이동
+`dist/app.js`가 페이지 구성과 이동을, `portfolio-pages.js`가 개인·팀 장표 목록을, `portfolio-viewer.js`가 이미지 확대를 담당합니다. 기존 CSS와 모바일 레이아웃을 유지하며 개인·팀 자료 전환에 필요한 스타일은 `portfolio.css`에 한정했습니다.
 
-브라우저 뒤로/앞으로 이동과 상세 URL 새로고침을 지원합니다.
+## 문의
 
-## 인터랙션
+모든 페이지가 같은 채용용 Contact 함수를 사용합니다. 문의 유형은 채용 및 면접 제안·프로젝트 협업·기타 문의입니다. Formspree로 제출하며 Cloudflare Turnstile의 유효한 인증 토큰이 있어야 전송됩니다. 비밀 키는 웹사이트에 저장하지 않습니다. 실제 메일 전송은 배포 도메인에서 확인해야 합니다.
 
-글자별 제목 등장, 글자별 롤링 호버, 페이지 전환, 스크롤 등장, 읽기 진행에 따른 텍스트 강조, 이미지 패럴랙스/확대, 프로젝트 마퀴와 커서, 카테고리 필터, 모바일 메뉴와 키보드 탐색, 푸터 글자별 포인터 반응을 적용했습니다. 시스템의 모션 줄이기 설정도 지원합니다.
+## Figma 정리 · 2026-12-14
 
-문의 폼은 입력값을 검증한 후 `minjjjhhh@gmail.com`으로 메일 작성 창을 엽니다. 서버 전송은 하지 않으며 메일 앱에서 전송을 마쳐야 합니다. 실제 연락처가 없는 전화번호 예시와 연결되지 않은 SNS 외부 링크는 전송 대상으로 사용하지 않습니다.
-
-Figma의 최신 Hero 및 Landing·Work 프로젝트 이미지를 적용했습니다. MOVA의 소개·역할·기간·연도는 최신 내용을 반영하고, 상세 결과물의 비어 있는 이미지 영역과 작성용 본문은 유지했습니다. 프로젝트 3·4는 상세 화면이 없어 준비 중으로 표시합니다. 프로젝트명은 Landing·Work·상세에서 MOVA로 통일했습니다.
-
-## 확인
-
-Landing → Work → 두 Case Work 이동, 카테고리 필터, 모바일 메뉴, 문의 필수값 검증, 로컬 이미지 로딩, Paperlogy 로딩, 콘솔 오류와 화면 넘침을 브라우저에서 확인했습니다. 원본 Framer 사이트와 모든 프레임 단위 타이밍의 100% 동일성을 보증하지 않습니다.
-
-About me의 제목과 본문은 Figma 색상(#6F6F6D / #B8B8B6)으로 고정하며, 해당 섹션에는 스크롤 글자 색상 변경을 적용하지 않습니다.
-
-## Day48 변경
-
-Landing에는 MOVA·MOVERA 2개 프로젝트를 표시하고, 두 카드 모두 Work로 이동합니다. Work에서는 각 프로젝트의 상세 화면으로 이동합니다. MOVA 상세는 원본 자산 27장, 브랜드 컬러, 무드 이미지, 로고·패턴·목업, 캠페인 산출물과 드래그 가능한 6장 슬라이드로 구성됩니다. `dist/gallery.js`와 `dist/day48.css`에 해당 구성과 반응형 스타일이 있습니다.
-
-슬라이드는 마우스 드래그, 터치의 가로 스크롤, 이전·다음 버튼, 방향키·Home·End를 지원합니다. 모바일은 갤러리를 한 열로 배치하고 이미지 프레임을 비율에 맞게 축소합니다. 320px와 390px 브라우저 프레임에서 메뉴, Landing → Work → 각 상세 이동, 필터, 슬라이드 이동, 문서의 가로 넘침과 이미지 로딩을 확인했습니다. 실제 휴대폰 기기에서의 검수는 별도입니다.
+기존 Home·Work·올리브영·아이띵소 중복 프레임을 새 채용용·개인 작업 프레임으로 교체했습니다. 기존 Contact 인스턴스는 데스크톱·모바일 모두 채용용 컴포넌트로 교체하고 이전 컴포넌트는 작업대에서 제거했습니다. 원본 프로젝트 자료와 기존 반응형 메모는 유지했습니다.

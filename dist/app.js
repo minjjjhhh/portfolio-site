@@ -15,6 +15,113 @@ const projects = [
   {slug:'dadok',name:'DADOK · 다독',year:'2026',field:'브랜딩 · UI/UX 디자인',description:'도서 대여·독서 기록 서비스',tools:'Figma · ChatGPT(Work)',categories:['Branding','UI/UX Design'],pending:true}
 ];
 
+const CASE_STUDIES = {
+  "oliveyoung": {
+    "eyebrow": "SELECTED WORK    /    PERSONAL CASE STUDY",
+    "title": "OLIVE YOUNG",
+    "intro": "쇼핑 중에도 스킨스캔을 발견할 수 있도록\n홈 메인 배너와 인기 상품 위 띠배너를 디자인했습니다.",
+    "meta": [
+      [
+        "PROJECT",
+        "스킨스캔 UX/UI 개선"
+      ],
+      [
+        "MY ROLE",
+        "홈 메인 3안 · 띠배너 2안"
+      ],
+      [
+        "TEAM RESEARCH",
+        "VOC 66건 · 설문 22명"
+      ],
+      [
+        "OUTPUT",
+        "개인 작업  9장"
+      ]
+    ],
+    "note": "팀에서 함께 조사하고 기획한 내용과 제가 맡은 배너 디자인을 정리했습니다.",
+    "switchLabel": "팀 프로젝트 전체 보기 →",
+    "switchHref": "#/work/oliveyoung/team"
+  },
+  "oliveyoung-team": {
+    "eyebrow": "TEAM PROJECT    /    FINAL PRESENTATION",
+    "title": "OLIVE YOUNG",
+    "intro": "스킨스캔을 처음 발견하고 피부 분석 결과를 확인하기까지,\n4명이 함께 제안한 올리브영 앱 개선안입니다.",
+    "meta": [
+      [
+        "PROJECT",
+        "스킨스캔 UX/UI 개선"
+      ],
+      [
+        "MY ROLE",
+        "배너 기획 · 시안 보완"
+      ],
+      [
+        "TEAM RESEARCH",
+        "VOC 66건 · 설문 22명"
+      ],
+      [
+        "OUTPUT",
+        "팀 발표 원본  29장"
+      ]
+    ],
+    "note": "팀 발표 당시의 역할을 기준으로 표기했습니다.",
+    "switchLabel": "← 개인 작업으로 돌아가기",
+    "switchHref": "#/work/oliveyoung"
+  },
+  "ithinkso": {
+    "eyebrow": "SELECTED WORK    /    PERSONAL CASE STUDY",
+    "title": "ITHINKSO",
+    "intro": "가방의 크기와 쓰임이 잘 보이도록 공식몰 화면을 구성하고,\n쇼핑백과 매장 간판에 브랜드를 적용했습니다.",
+    "meta": [
+      [
+        "PROJECT",
+        "리브랜딩 · 공식몰 개편"
+      ],
+      [
+        "MY ROLE",
+        "서체 선정 · 웹 UI · 목업"
+      ],
+      [
+        "TEAM RESEARCH",
+        "설문 37명 · 후기 115건"
+      ],
+      [
+        "OUTPUT",
+        "개인 작업  22장"
+      ]
+    ],
+    "note": "팀 프로젝트 당시 맡은 작업과 발표 후 개인적으로 보완한 화면을 함께 담았습니다.",
+    "switchLabel": "팀 프로젝트 전체 보기 →",
+    "switchHref": "#/work/ithinkso/team"
+  },
+  "ithinkso-team": {
+    "eyebrow": "TEAM PROJECT    /    FINAL PRESENTATION",
+    "title": "ITHINKSO",
+    "intro": "일상에서 쓰는 가방이라는 브랜드의 방향을 바탕으로\n5명이 함께 만든 아이띵소 리브랜딩 최종 발표 자료입니다.",
+    "meta": [
+      [
+        "PROJECT",
+        "리브랜딩 · 공식몰 개편"
+      ],
+      [
+        "MY ROLE",
+        "목업 · SNS · AI 이미지"
+      ],
+      [
+        "TEAM RESEARCH",
+        "설문 37명 · 후기 115건"
+      ],
+      [
+        "OUTPUT",
+        "팀 발표 원본  23장"
+      ]
+    ],
+    "note": "팀 발표 당시의 역할을 기준으로 표기했습니다.",
+    "switchLabel": "← 개인 작업으로 돌아가기",
+    "switchHref": "#/work/ithinkso"
+  }
+};
+
 function media(label, extra='') {
   return `<div class="project-visual ${extra}"><span class="placeholder-label">${escapeHTML(label)}</span></div>`;
 }
@@ -32,12 +139,12 @@ function projectCard(p, i, work=false) {
 
 function contact() {
   return `<section class="section contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="section-heading reveal"><h2 id="contact-title">CONTACT</h2><p>채용 관련 연락은 아래 양식으로 남겨주세요.</p></div>
+    <div class="section-heading reveal"><h2 id="contact-title">CONTACT</h2><p>채용 제안이나 궁금한 점이 있다면 편하게 연락해 주세요.</p></div>
     <div class="contact-split"><div class="contact-profile reveal"><div class="contact-portrait"><img src="assets/contact.png" width="1254" height="1254" loading="lazy" alt="노트북 앞에서 디자인을 고민하는 지혜의 일러스트"></div><div class="socials"><a href="https://www.instagram.com/__j1hy3/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 새 탭에서 보기"><img src="assets/instagram.svg" width="22.5184" height="22.5184" alt=""></a><a href="#/about" aria-label="이력서 및 자기소개서 보기"><img src="assets/user.svg" width="27.0221" height="27.0221" alt=""></a></div><div class="contact-details"><a class="roll" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div></div>
     <form class="contact-form reveal" action="${CONTACT_ENDPOINT}" method="POST" novalidate>
       <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="이름을 입력해 주세요" autocomplete="name" required maxlength="100" aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="이메일을 입력해 주세요" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
-      <div class="field"><label for="service">Service · 서비스 선택</label><select id="service" name="service" required aria-describedby="service-error"><option value="">서비스 선택</option><option>채용 문의</option>${services.map(s=>`<option>${escapeHTML(s[0])}</option>`).join('')}<option>Other</option></select><p class="field-error" id="service-error"></p></div>
+      <div class="field"><label for="service">Inquiry · 문의 유형</label><select id="service" name="service" required aria-describedby="service-error"><option value="">문의 유형 선택</option><option>채용 및 면접 제안</option><option>프로젝트 협업</option><option>기타 문의</option></select><p class="field-error" id="service-error"></p></div>
       <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="함께 나누고 싶은 이야기를 남겨주세요" required maxlength="4000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error"></p></div>
       <div class="contact-security"><div class="contact-captcha"></div><p class="captcha-status" role="status" aria-live="polite"></p></div>
       <button class="cta" type="submit">Send Message ↗</button><p class="form-note">입력하신 이름·이메일·문의 내용은 Formspree를 통해 전달되며, 문의 답변에 사용됩니다. 스팸 방지를 위해 Cloudflare Turnstile을 사용합니다.</p><p class="form-status" role="status" aria-live="polite"></p>
@@ -62,7 +169,7 @@ function landing() {
       </div></div>
     </section>
     <section class="section featured" id="work" aria-labelledby="work-title"><a class="section-heading reveal" href="#/work"><h2 id="work-title" class="roll">FEATURED PROJECTS</h2><p>브랜딩부터 웹, UI/UX까지 작업한 프로젝트</p></a><div class="project-grid">${projects.map((p,i)=>projectCard(p,i)).join('')}</div></section>
-    <section class="section" id="services" aria-labelledby="services-title"><div class="section-heading reveal"><h2 id="services-title">What I Do</h2><p>UI·브랜딩부터 웹·모바일 제품의 전체 디자인까지</p></div><div class="service-grid">${services.map(([title,tags,desc],i)=>`<article class="service-card reveal" style="--delay:${i%2*.1}s"><div class="service-visual"><img src="assets/${images[i]}.png" width="${i===1?1672:1536}" height="${i===1?941:1024}" loading="lazy" alt="${escapeHTML(title)} 디자인 작업 이미지" data-parallax></div><h3>${escapeHTML(title)}</h3><div class="service-detail"><div class="tags">${tags.map(t=>`<span class="tag"><img src="assets/check.svg" width="24" height="24" alt="">${escapeHTML(t)}</span>`).join('')}</div><p>${escapeHTML(desc)}</p></div></article>`).join('')}</div></section>
+    <section class="section" id="services" aria-labelledby="services-title"><div class="section-heading reveal"><h2 id="services-title">What I Do</h2><p>브랜드의 첫인상부터 상품을 만나는 화면까지</p></div><div class="service-grid">${services.map(([title,tags,desc],i)=>`<article class="service-card reveal" style="--delay:${i%2*.1}s"><div class="service-visual"><img src="assets/${images[i]}.png" width="${i===1?1672:1536}" height="${i===1?941:1024}" loading="lazy" alt="${escapeHTML(title)} 디자인 작업 이미지" data-parallax></div><h3>${escapeHTML(title)}</h3><div class="service-detail"><div class="tags">${tags.map(t=>`<span class="tag"><img src="assets/check.svg" width="24" height="24" alt="">${escapeHTML(t)}</span>`).join('')}</div><p>${escapeHTML(desc)}</p></div></article>`).join('')}</div></section>
     <section class="home-about-section" id="about" aria-label="민지혜 소개">
       <div class="home-about-banner">
         <div class="home-about-identity">
@@ -76,25 +183,30 @@ function landing() {
 }
 
 function work() {
-  return `<section class="section work-section" id="work"><div class="section-heading reveal"><h1 class="work-title">Selected Work</h1><p class="work-description">직접 기획하고 디자인한 5개의 프로젝트입니다.</p></div><p class="work-year reveal">© 2026</p><div class="filters reveal" role="group" aria-label="프로젝트 카테고리">${['All','Branding','UI/UX Design','Website Design','Strategy & Research'].map((s,i)=>`<button type="button" class="roll" data-filter="${escapeHTML(s)}" aria-pressed="${i===0}">${escapeHTML(s)}</button>`).join('')}</div><div class="project-grid">${projects.map((p,i)=>projectCard(p,i,true)).join('')}</div><p class="empty-state" hidden>선택한 분야의 프로젝트가 아직 등록되지 않았습니다.</p></section>${contact()}${footer()}`;
+  return `<section class="section work-section" id="work"><div class="section-heading reveal"><h1 class="work-title">Selected Work</h1><p class="work-description">개인 작업과 팀 프로젝트를 모았습니다.</p></div><p class="work-year reveal">© 2026</p><div class="filters reveal" role="group" aria-label="프로젝트 카테고리">${['All','Branding','UI/UX Design','Website Design','Strategy & Research'].map((s,i)=>`<button type="button" class="roll" data-filter="${escapeHTML(s)}" aria-pressed="${i===0}">${escapeHTML(s)}</button>`).join('')}</div><div class="project-grid">${projects.map((p,i)=>projectCard(p,i,true)).join('')}</div><p class="empty-state" hidden>선택한 분야의 프로젝트가 아직 등록되지 않았습니다.</p></section>${contact()}${footer()}`;
 }
 
 function detailMeta(items) {return `<dl class="detail-meta reveal">${items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;}
 function caseNavigation(other) {const next=projects.find(p=>p.slug===other.toLowerCase()||p.name===other);return `<nav class="case-navigation section reveal" aria-label="다른 프로젝트 탐색"><a class="roll" href="#/work">← All Projects</a><a class="roll" href="#/work/${next?.slug||other.toLowerCase()}">Next / ${escapeHTML(next?.name||other)} ↗</a></nav>`;}
 
-function portfolioCase(slug) {
+function portfolioCase(key) {
+  const slug=key.replace(/-team$/, '');
   const project=projects.find(p=>p.slug===slug);
-  const pages=PORTFOLIO_PAGES[slug];
+  const detail=CASE_STUDIES[key];
+  const pages=PORTFOLIO_PAGES[key];
+  const switchLink=`<a class="case-materials-link" href="${detail.switchHref}">${escapeHTML(detail.switchLabel)}</a>`;
   return `<article class="case-study portfolio-case" id="case-top">
     <section class="section case-intro">
-      <h1 class="work-title reveal">${escapeHTML(project.caseTitle||project.name)}</h1>
-      <p class="work-description reveal">${project.intro}</p>
-      <div class="case-summary">${detailMeta(project.meta)}<p class="shared-role reveal">리서치·기획·분석은 팀원들과 공동으로 진행했습니다.</p></div>
+      <p class="case-eyebrow reveal">${escapeHTML(detail.eyebrow)}</p>
+      <h1 class="work-title reveal">${escapeHTML(detail.title)}</h1>
+      <p class="work-description reveal">${escapeHTML(detail.intro).replace(/\n/g,'<br> ')}</p>
+      <div class="case-summary">${detailMeta(detail.meta)}<div class="case-materials-row"><p class="shared-role reveal">${escapeHTML(detail.note)}</p>${switchLink}</div></div>
     </section>
-    <section class="portfolio-pages" aria-label="${escapeHTML(project.name)} 포트폴리오">
+    <section class="portfolio-pages" aria-label="${escapeHTML(project.name)} ${key.endsWith('-team')?'팀 발표 자료':'개인 포트폴리오'}">
       <h2 class="sr-only">${escapeHTML(project.name)} 케이스스터디 본문</h2>
-      ${pages.map((page,i)=>`<figure class="portfolio-page"><button type="button" class="portfolio-page-open" data-case-image="${slug}" data-page-index="${i}" aria-label="${escapeHTML(page.alt)} 확대 보기"><img src="${page.src}" width="${page.width}" height="${page.height}" loading="${i===0?'eager':'lazy'}" decoding="async" alt="${escapeHTML(page.alt)}"></button></figure>`).join('')}
+      ${pages.map((page,i)=>`<figure class="portfolio-page"><button type="button" class="portfolio-page-open" data-case-image="${key}" data-page-index="${i}" aria-label="${escapeHTML(page.alt)} 확대 보기"><img src="${page.src}" width="${page.width}" height="${page.height}" loading="${i===0?'eager':'lazy'}" decoding="async" alt="${escapeHTML(page.alt)}"></button></figure>`).join('')}
     </section>
+    <nav class="case-materials-bottom section" aria-label="개인 작업과 팀 자료 전환">${switchLink}</nav>
   </article>${caseNavigation(slug==='oliveyoung'?'ithinkso':'mova')}${contact()}${footer()}`;
 }
 
@@ -121,11 +233,11 @@ function movera() {
 }
 
 let currentPage='',routeBusy=false,observer=null,reading=[];
-function pageFromHash(hash){const path=hash.split('?')[0];return path==='#/about'?'about':path==='#/work/oliveyoung'?'oliveyoung':path==='#/work/ithinkso'?'ithinkso':path==='#/work/movera'?'movera':path==='#/work/mova'||path==='#/case'?'mova':path==='#/work'?'work':'home';}
+function pageFromHash(hash){const path=hash.split('?')[0];return path==='#/work/oliveyoung/team'?'oliveyoung-team':path==='#/work/ithinkso/team'?'ithinkso-team':path==='#/about'?'about':path==='#/work/oliveyoung'?'oliveyoung':path==='#/work/ithinkso'?'ithinkso':path==='#/work/movera'?'movera':path==='#/work/mova'||path==='#/case'?'mova':path==='#/work'?'work':'home';}
 function makeRolling(root=document){root.querySelectorAll('.roll:not([data-roll-ready])').forEach(el=>{const value=el.textContent.trim();el.dataset.rollReady='true';if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',value);const outer=document.createElement('span');outer.className='roll-text';outer.setAttribute('aria-hidden','true');let groups=[value];if(el.matches('[data-filter]')){outer.classList.add('multiline');if(value==='UI/UX Design')groups=['UI/UX','Design'];if(value==='Website Design')groups=['Website','Design'];if(value==='Strategy & Research')groups=['Strategy &','Research'];}let idx=0;for(const group of groups){const line=document.createElement('span');line.className='roll-line';graphemes(group).forEach(c=>{const letter=document.createElement('span');letter.className='roll-letter';letter.style.setProperty('--i',idx++);for(const cls of ['roll-front','roll-back']){const span=document.createElement('span');span.className=cls;span.textContent=c===' '?'\u00a0':c;letter.append(span);}line.append(letter);});outer.append(line);}el.replaceChildren(outer);});}
 function splitReadText(el){el.setAttribute('aria-label',el.textContent);const fragment=document.createDocumentFragment();for(const node of [...el.childNodes]){if(node.nodeType===Node.ELEMENT_NODE){fragment.append(node.cloneNode(true));continue;}for(const word of (node.textContent||'').split(/(\s+)/)){if(!word)continue;if(/^\s+$/.test(word)){fragment.append(document.createTextNode(word));continue;}const group=document.createElement('span');group.className='read-word';group.setAttribute('aria-hidden','true');for(const char of graphemes(word)){const c=document.createElement('span');c.className='read-char';c.textContent=char;group.append(c);}fragment.append(group);}}el.replaceChildren(fragment);return {el,chars:[...el.querySelectorAll('.read-char')]};}
 function initView(){main.querySelectorAll('.work-title').forEach(el=>{const label=el.textContent;el.setAttribute('aria-label',label);let i=0;el.innerHTML=label.split(' ').map(word=>'<span class="title-word" aria-hidden="true">'+graphemes(word).map(c=>'<span class="title-char" style="--i:'+(i++)+'">'+escapeHTML(c)+'</span>').join('')+'</span>').join(' ');});makeRolling();initFooterMotion();initGallery();observer?.disconnect();observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target);}},{threshold:.08,rootMargin:'0px 0px -5% 0px'});main.querySelectorAll('.reveal').forEach(el=>observer.observe(el));reading=[...main.querySelectorAll('.read-text')].filter(el=>!el.closest('#about')).map(splitReadText);initForm();updateScroll();document.title='민지혜 | 디자인 포트폴리오';document.body.dataset.page=currentPage;document.querySelectorAll('.header nav a').forEach(a=>{const active=a.getAttribute('href')===(currentPage==='home'?'#home':currentPage==='about'?'#/about':'#/work');if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
-function render(page){currentPage=page;main.innerHTML=page==='about'?aboutPage():page==='work'?work():page==='mova'?mova():page==='movera'?movera():['oliveyoung','ithinkso'].includes(page)?portfolioCase(page):landing();initView();}
+function render(page){currentPage=page;main.innerHTML=page==='about'?aboutPage():page==='work'?work():page==='mova'?mova():page==='movera'?movera():Object.hasOwn(CASE_STUDIES,page)?portfolioCase(page):landing();initView();}
 async function go(hash,replace=false){if(routeBusy)return;const targetPage=pageFromHash(hash);closeMenu();cursor.classList.remove('visible');if(targetPage!==currentPage){routeBusy=true;const cover=document.querySelector('.transition-cover');if(!reduceMotion.matches){cover.className='transition-cover enter';await new Promise(r=>setTimeout(r,450));}render(targetPage);window.scrollTo({top:0,behavior:'instant'});if(!reduceMotion.matches){await new Promise(r=>requestAnimationFrame(r));cover.className='transition-cover exit';setTimeout(()=>{cover.className='transition-cover';},650);}routeBusy=false;main.focus({preventScroll:true});}if(replace)history.replaceState(null,'',hash);else if(location.hash!==hash)history.pushState(null,'',hash);if(hash==='#/about'){window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});}else if(targetPage==='home'&&['#home','#about','#contact','#work'].includes(hash)){const target=main.querySelector(hash);target?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'start'});}else if(hash==='#contact'){main.querySelector('#contact')?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});}}
 const toggle=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');
 function closeMenu(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');mobileMenu.inert=true;}
@@ -135,7 +247,7 @@ document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]'
 window.addEventListener('popstate',()=>go(location.hash||'#home',true));
 window.addEventListener('hashchange',()=>go(location.hash||'#home',true));
 const dialog=document.querySelector('dialog');dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 서비스 선택 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
+function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 문의 유형 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
 function initForm(){
   const form=main.querySelector('.contact-form');if(!form)return;
   const fields=[...form.querySelectorAll('input[required],select[required],textarea[required]')];
@@ -143,7 +255,7 @@ function initForm(){
   const button=form.querySelector('[type=submit]');
   const security=ContactSecurity.bind(form);
   let sending=false;
-  function validate(el){let error='';if(!el.value.trim())error=el.name==='service'?'서비스를 선택해 주세요.':'내용을 입력해 주세요.';else if(el.type==='email'&&!el.validity.valid)error='올바른 이메일 주소를 입력해 주세요.';el.setAttribute('aria-invalid',String(!!error));form.querySelector('#'+el.id+'-error').textContent=error;return !error;}
+  function validate(el){let error='';if(!el.value.trim())error=el.name==='service'?'문의 유형을 선택해 주세요.':'내용을 입력해 주세요.';else if(el.type==='email'&&!el.validity.valid)error='올바른 이메일 주소를 입력해 주세요.';el.setAttribute('aria-invalid',String(!!error));form.querySelector('#'+el.id+'-error').textContent=error;return !error;}
   fields.forEach(el=>{el.addEventListener('blur',()=>validate(el));el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')validate(el);if(!sending)status.textContent='';});});
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(sending)return;

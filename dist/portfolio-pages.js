@@ -1,6 +1,6 @@
 // Figma case-study pages, preserved in their displayed order and aspect ratio.
 const PORTFOLIO_PAGES = {
-  "oliveyoung": [
+  "oliveyoung-team": [
     {
       "src": "assets/oliveyoung/page-01.webp",
       "width": 1896,
@@ -176,7 +176,7 @@ const PORTFOLIO_PAGES = {
       "alt": "올리브영 스킨스캔 29페이지: 스킨스캔 리디자인 마무리"
     }
   ],
-  "ithinkso": [
+  "ithinkso-team": [
     {
       "src": "assets/ithinkso/page-01.webp",
       "width": 1896,
@@ -317,3 +317,197 @@ const PORTFOLIO_PAGES = {
     }
   ]
 };
+
+// Individual case studies from the current Figma workbench.
+Object.assign(PORTFOLIO_PAGES, {
+  "oliveyoung": [
+    {
+      "src": "assets/oliveyoung-personal/page-01.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 01 · 표지 · 2안 브랜드 디자인"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-02.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 02 · OVERVIEW"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-03.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 03 · RESEARCH · 팀 공통 조사 결과"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-04.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 04 · DESIGN GOAL · 기존 화면과 개선 목표"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-05.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 05 · DESIGN 01 / MAIN BANNER"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-06.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 06 · DESIGN 02 / TOUCHPOINT"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-07.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 07 · DESIGN DETAIL / VISUAL & COPY"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-08.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 08 · REFLECTION"
+    },
+    {
+      "src": "assets/oliveyoung-personal/page-09.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "올리브영 스킨스캔 개인 작업 09 · 마무리"
+    }
+  ],
+  "ithinkso": [
+    {
+      "src": "assets/ithinkso-personal/page-01.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 01 · Cover"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-02.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 02 · Project & Role"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-03.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 03 · 프로젝트 미리보기"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-04.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 04 · 기존 공식몰"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-05.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 05 · Research"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-06.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 06 · 사진 구성 방향"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-07.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 07 · Brand Principles"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-08.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 08 · Identity"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-09.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 09 · Overview"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-10.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 10 · Home"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-11.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 11 · Shop & Product"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-12.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 12 · Header & Footer"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-13.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 13 · Login"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-14.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 14 · About Brand · 웹 화면"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-15.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 15 · Contact · 웹 화면"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-16.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 16 · 브랜드 적용 · 기프트박스·더스트백"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-17.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 17 · 브랜드 적용 · 케어가이드·행택"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-18.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 18 · Shopping Bag"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-19.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 19 · Instagram Feed"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-20.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 20 · Instagram Stories"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-21.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 21 · Store Signs"
+    },
+    {
+      "src": "assets/ithinkso-personal/page-22.png",
+      "width": 1264,
+      "height": 711,
+      "alt": "아이띵소 개인 작업 22 · Closing"
+    }
+  ]
+});
