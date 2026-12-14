@@ -272,40 +272,47 @@ const MOVA_GALLERY = {
   }
 };
 
-function galleryFigure(key,extra='') {
-  const d=MOVA_GALLERY[key];
-  return `<figure class="gallery-figure reveal ${extra}" data-asset="${key}"><div class="gallery-media" style="--fit:${d.fit}"><img src="assets/mova/${d.file}" width="${d.width}" height="${d.height}" loading="lazy" decoding="async" draggable="false" alt="${escapeHTML(d.alt)}"></div><figcaption><h3>${escapeHTML(d.title)}</h3>${d.description?`<p>${escapeHTML(d.description)}</p>`:''}</figcaption></figure>`;
+function galleryFigure(key,extra='',options={}) {
+  const d=MOVA_GALLERY[key],title=options.title??d.title,description=options.description??d.description;
+  return `<figure class="gallery-figure reveal ${extra}" data-asset="${key}"><div class="gallery-media" style="--fit:${options.fit||d.fit}"><img src="assets/mova/${d.file}" width="${d.width}" height="${d.height}" loading="lazy" decoding="async" draggable="false" alt="${escapeHTML(d.alt)}"></div>${options.caption===false?'':`<figcaption><h3>${escapeHTML(title)}</h3>${description?`<p>${escapeHTML(description)}</p>`:''}</figcaption>`}</figure>`;
+}
+function movaArtwork(index,label,extra='') {
+  const d=PORTFOLIO_PAGES.mova[index];
+  return `<figure class="gallery-figure reveal mova-artwork ${extra}"><button type="button" class="portfolio-page-open" data-case-image="mova" data-page-index="${index}" aria-label="${escapeHTML(d.alt)} 확대 보기"><img src="${d.src}" width="${d.width}" height="${d.height}" loading="eager" decoding="async" alt="${escapeHTML(d.alt)}"></button>${label?`<figcaption><h3>${escapeHTML(label)}</h3></figcaption>`:''}</figure>`;
 }
 function galleryHeading(label,title,description='') {
   return `<div class="gallery-heading reveal"><p class="eyebrow">${label}</p><h2>${title}</h2>${description?`<p>${description}</p>`:''}</div>`;
 }
 function renderMovaGallery() {
-  return `<article class="mova-gallery" data-design="day48_MOVA_Visual_Gallery">
-    <section class="gallery-section gallery-intro"><p class="eyebrow reveal">MOVA / BRAND IDENTITY & VISUAL OUTPUTS</p><h1 class="work-title reveal">MOVA</h1><p class="gallery-lead reveal">로고와 패턴을 만들고, 의류와 패키지 목업까지 적용한<br> 브랜드 비주얼 모음</p></section>
+  const brandFigure=(key,title,extra='',fit)=>galleryFigure(key,'brand-figure '+extra,{title,description:'',fit});
+  return `<article class="mova-gallery mova-recruit" data-design="MOVA · 채용용">
+    <section class="gallery-section gallery-intro"><h1 class="work-title reveal">MOVA</h1><p class="gallery-lead reveal">옷을 고른 뒤, 어울리는 가방과 모자까지 한곳에서.<br> 데일리웨어 브랜드 모바를 디자인했습니다.</p>${detailMeta([['PROJECT','패션 브랜드 디자인'],['MY ROLE','로고 · 패턴 · 웹 UI'],['TOOLS','Figma · 생성형 AI'],['OUTPUT','브랜드 목업 · 웹 · 모바일']])}${galleryFigure('imgHero01','gallery-hero',{caption:false})}</section>
+    <section class="gallery-section brand-concept">${galleryHeading('BRAND CONCEPT','편하게 입어도 단정해 보이는 옷','모바는 누구나 일상에서 편하게 입을 수 있는 옷을 제안합니다.<br> 직접 입어보고 싶은 사람은 쇼룸을 찾고, 온라인에서는 옷과 함께 모자, 가방, 우산도 고를 수 있도록<br> 첫 화면에 세 가지 메뉴를 마련했습니다.')}</section>
     <section class="gallery-section mood-section">${galleryHeading('MOVA / BRAND MOOD','일상에 자연스럽게 스며드는 브랜드','절제된 유니섹스 데일리웨어 · 자연스러운 실루엣 · 편안한 소재와 색감')}
       <div class="color-palette reveal">${[['웜 아이보리','#E8E3D9'],['웜 베이지','#CEBCAE'],['뮤트 블루','#5984AA'],['딥 네이비','#132F45']].map(([name,color])=>`<div class="color-swatch" style="--swatch:${color}"><span aria-hidden="true"></span><p>${name}<br>${color}</p></div>`).join('')}</div>
       <div class="gallery-row three">${['imgMoodImage01','imgMoodImage02','imgMoodImage03'].map(k=>galleryFigure(k)).join('')}</div>
     </section>
-    <section class="gallery-section">${galleryFigure('imgHero01','gallery-hero')}</section>
-    <section class="gallery-section">${galleryHeading('SELECTED VISUALS','브랜드에서 적용까지')}
-      <div class="gallery-row">${galleryFigure('imgWatermark01')}${galleryFigure('imgPatternNavy')}</div>
-      <div class="gallery-row">${galleryFigure('imgMockupTshirt')}${galleryFigure('imgMockupGift')}</div>
-      ${galleryFigure('imgMockupLabel','gallery-label')}
+    <section class="gallery-section">${galleryHeading('BRAND IDENTITY','소문자 로고와 모자를 쓴 M','옷에는 둥근 소문자 로고를, 앱 아이콘에는 모자를 쓴 M을 넣었습니다. 포장지에는 모노그램을 반복해 패턴을 만들었습니다.')}
+      <div class="gallery-row">${brandFigure('imgWatermark01','워드마크')}${brandFigure('imgSymbol01','모자 심볼')}</div>
+      <div class="gallery-row four identity-details">${brandFigure('imgPatternBasic','베이지 패턴')}${brandFigure('imgPatternNavy','네이비 패턴')}${brandFigure('imgPatternBallcap','모자 패턴')}${brandFigure('imgIconApp','앱 아이콘')}</div>
     </section>
-    <section class="gallery-section">${galleryHeading('BRAND SYSTEM','로고와 패턴의 확장')}
-      <div class="gallery-row">${galleryFigure('imgSymbol01')}${galleryFigure('imgLogo01')}</div>
-      <div class="gallery-row">${galleryFigure('imgPatternBasic')}${galleryFigure('imgPatternBallcap')}</div>
-      <div class="gallery-row">${galleryFigure('imgIconApp')}${galleryFigure('imgSticker')}</div>
+    <section class="gallery-section">${galleryHeading('BRAND APPLICATIONS','맨투맨에서 포장지와 행택까지','네 가지 색의 맨투맨에 같은 로고를 넣고, 포장지와 행택에는 모자 심볼을 이어서 사용했습니다.')}
+      <div class="gallery-row">${brandFigure('imgMockupTshirt','의류')}${brandFigure('imgMockupGift','선물 포장')}</div>
+      <div class="gallery-row three application-details">${brandFigure('imgLogo01','음각 모노그램')}${brandFigure('imgMockupLabel','행택','','contain')}${brandFigure('imgSticker','로고 스티커')}</div>
+    </section>
+    <section class="gallery-section">${galleryHeading('WEB DESIGN','매장에 갈까, 새로 나온 옷부터 볼까?','첫 화면에서 쇼룸과 신상품, 액세서리 중 하나를 고를 수 있게 했습니다.')}
+      ${movaArtwork(0,'','web-overview')}
+      <div class="mova-web-notes reveal">${[['쇼룸 방문','원단을 만져보고 직접 입어볼 수 있는<br> 쇼룸의 위치를 안내합니다.'],['신상품 탐색','최근에 나온 상품을 모아<br> 새로운 스타일을 소개합니다.'],['액세서리 구매','모자와 가방, 우산을 한곳에 모아<br> 옷과 함께 고를 수 있게 했습니다.']].map(([title,body])=>`<div><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
+    </section>
+    <section class="gallery-section">${galleryHeading('WEB DESIGN / PRODUCT','화보에서 본 스타일을 상품 목록으로','시즌 행사와 쇼룸을 소개한 뒤 추천 상품을 배치했습니다. 사진 아래에는 상품명과 사이즈를 함께 적었습니다.')}
+      <div class="gallery-row product-details">${movaArtwork(1,'시즌 행사와 쇼룸 소개')}${movaArtwork(2,'추천 상품과 사이즈')}</div>
+    </section>
+    <section class="gallery-section">${galleryHeading('MOBILE & DIGITAL','세로 화면에 맞춘 사진과 문구','웹 배너에서 모델 왼쪽에 두었던 문구를 모바일에서는 아래로 옮겼습니다. 세로형 스토리에는 모델 위의 여백을 활용했습니다.')}
+      <div class="gallery-row four mobile-details">${movaArtwork(3,'스토리 이미지')}${movaArtwork(4,'앱 시작 화면(로고)')}${movaArtwork(5,'앱 시작화면(브랜드 메시지)')}${movaArtwork(6,'앱 시작 화면(이미지형)')}</div>
     </section>
     <section class="gallery-section slideshow-section">${galleryHeading('VISUAL OUTPUTS / 06 SELECTED IMAGES','MOVA의 무드를 이미지로 펼치다','가로로 드래그해 산출물 6장을 살펴보세요. →')}
       <div class="slideshow reveal" role="region" aria-roledescription="이미지 슬라이드" aria-label="MOVA 비주얼 산출물 6장" tabindex="0">${[1,2,3,4,5,6].map(i=>galleryFigure('imgKeyVisual0'+i)).join('')}</div>
       <div class="slideshow-nav"><span class="slide-status" aria-live="polite">01 / 06</span><span class="drag-hint">← DRAG TO EXPLORE →</span><div class="slide-actions"><button type="button" data-slide="-1" aria-label="이전 이미지">←</button><button type="button" data-slide="1" aria-label="다음 이미지">→</button></div></div>
-    </section>
-    <section class="gallery-section">${galleryHeading('APPLICATIONS','콘텐츠와 디지털 접점')}
-      <div class="gallery-row">${galleryFigure('img11Detail','gallery-square')}${galleryFigure('img11Sns','gallery-square')}</div>
-      ${galleryFigure('img114Poster','gallery-poster application-poster')}
-      <div class="gallery-row">${galleryFigure('imgImage16')}${galleryFigure('img169Web02')}</div>
-      ${galleryFigure('imgHero02','gallery-end')}
     </section>
   </article>`;
 }

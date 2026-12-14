@@ -1,0 +1,88 @@
+/* Updated MOVA and MOVERA cases: use the existing responsive grids and motion. */
+.mova-recruit .gallery-section{padding-block:64px;gap:40px}
+.mova-recruit .gallery-intro{gap:32px;padding-top:62px;padding-bottom:50px}
+.mova-recruit .gallery-intro .work-title{font-weight:800}
+.mova-recruit .gallery-intro .gallery-lead{font-size:37px;line-height:1.38;color:var(--ink)}
+.mova-recruit .detail-meta,.movera>.section:first-child>.detail-meta{gap:16px}
+.mova-recruit .detail-meta>div,.movera>.section:first-child>.detail-meta>div{padding:13px 18px;min-height:90px}
+.mova-recruit .detail-meta dt,.movera>.section:first-child>.detail-meta dt{font-size:16px;margin-bottom:16px}
+.mova-recruit .detail-meta dd,.movera>.section:first-child>.detail-meta dd{font-size:21px;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere}
+.mova-recruit .gallery-heading{gap:16px;word-break:keep-all;overflow-wrap:anywhere}
+.mova-recruit .gallery-heading h2{font-size:46px;line-height:1.38}
+.mova-recruit .gallery-heading>p:last-child{font-size:23px;line-height:1.5;color:#484f53}
+.mova-recruit .gallery-heading>.eyebrow:only-child{color:var(--blue)}
+.mova-recruit .gallery-row.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mova-recruit .brand-figure{gap:16px}
+.mova-recruit .brand-figure figcaption{text-align:center}
+.mova-recruit .brand-figure h3,.mova-recruit .mova-artwork h3{font-size:21px;font-weight:600;line-height:1.4;color:var(--blue-dark);word-break:keep-all;overflow-wrap:anywhere}
+.mova-recruit .identity-details{margin-top:48px}
+.mova-recruit .application-details{margin-top:32px}
+.mova-recruit .application-details .gallery-media{aspect-ratio:404/336}
+.mova-artwork img{display:block;width:100%;height:auto}
+.mova-artwork figcaption{text-align:center}
+.mova-web-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center}
+.mova-web-notes h3{font-size:24px;font-weight:600;line-height:1.4;color:var(--blue);margin-bottom:16px}
+.mova-web-notes p{font-size:21px;line-height:1.5;color:#484f53;word-break:keep-all;overflow-wrap:anywhere}
+.mova-recruit .product-details{grid-template-columns:minmax(0,600fr) minmax(0,640fr)}
+.mova-recruit .product-details .portfolio-page-open{aspect-ratio:auto}
+.mova-recruit .product-details img{aspect-ratio:auto;object-fit:contain}
+.movera .direction-options{gap:24px}
+.movera .direction-options .research-card{padding:24px 32px;background:var(--surface);gap:24px}
+.movera .direction-options .research-card:last-child{background:#bbdcf7}
+.direction-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--blue-dark)}
+.direction-heading h3{font-size:30px;font-weight:600}
+.direction-heading strong{font-size:20px;font-weight:600}
+.movera .direction-options p{font-size:22px;line-height:1.5;color:var(--blue-dark)}
+.movera .direction-options .direction-action{font-weight:600}
+.direction-note{font-size:21px;line-height:1.5;color:var(--blue-dark)}
+.movera :is(.research-card,.direction-note){word-break:keep-all;overflow-wrap:anywhere}
+.movera .strategy .research-card{background:var(--surface)}
+.movera .strategy .research-card:last-child{background:var(--blue-light)}
+.movera .strategy .research-card>p:last-child{color:var(--muted);font-size:20px}
+.movera .lessons .research-card:last-child{background:var(--surface)}
+@media(min-width:1441px){
+ .mova-recruit .gallery-section{padding-block:calc(64 * var(--wide-unit));gap:calc(40 * var(--wide-unit))}
+ .mova-recruit .gallery-intro{padding-top:calc(62 * var(--wide-unit));padding-bottom:calc(50 * var(--wide-unit));gap:calc(32 * var(--wide-unit))}
+ .mova-recruit .gallery-intro .gallery-lead{font-size:calc(37 * var(--wide-unit))}
+ .mova-recruit .gallery-heading h2{font-size:calc(46 * var(--wide-unit))}
+ .mova-recruit .gallery-heading>p:last-child{font-size:calc(23 * var(--wide-unit))}
+ .mova-recruit .detail-meta,.movera>.section:first-child>.detail-meta{gap:calc(16 * var(--wide-unit))}
+ .mova-recruit .detail-meta>div,.movera>.section:first-child>.detail-meta>div{padding:calc(13 * var(--wide-unit)) calc(18 * var(--wide-unit));min-height:calc(90 * var(--wide-unit))}
+ .mova-recruit .detail-meta dt,.movera>.section:first-child>.detail-meta dt{font-size:calc(16 * var(--wide-unit))}
+ .mova-recruit .detail-meta dd,.movera>.section:first-child>.detail-meta dd{font-size:calc(21 * var(--wide-unit))}
+ .mova-recruit .brand-figure h3,.mova-recruit .mova-artwork h3,.mova-web-notes p,.direction-note{font-size:calc(21 * var(--wide-unit))}
+ .mova-web-notes h3{font-size:calc(24 * var(--wide-unit))}
+ .movera .direction-options .research-card{padding:calc(24 * var(--wide-unit)) calc(32 * var(--wide-unit));gap:calc(24 * var(--wide-unit))}
+ .direction-heading h3{font-size:calc(30 * var(--wide-unit))}
+ .direction-heading strong,.movera .strategy .research-card>p:last-child{font-size:calc(20 * var(--wide-unit))}
+ .movera .direction-options p{font-size:calc(22 * var(--wide-unit))}
+}
+@media(max-width:1100px){
+ .mova-recruit .gallery-heading h2{font-size:36px}
+ .mova-recruit .gallery-heading>p:last-child{font-size:18px}
+ .mova-web-notes h3{font-size:21px}.mova-web-notes p{font-size:17px}
+ .mova-recruit .brand-figure h3,.mova-recruit .mova-artwork h3{font-size:17px}
+ .direction-heading h3{font-size:26px}.direction-heading strong{font-size:17px}
+ .movera .direction-options p,.direction-note{font-size:18px}
+}
+@media(max-width:700px){
+ .mova-recruit .gallery-section{padding-block:48px;gap:28px}
+ .mova-recruit .gallery-intro{padding-top:40px;padding-bottom:24px;gap:24px}
+ .mova-recruit .gallery-intro .gallery-lead{font-size:27px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+ .mova-recruit .gallery-heading h2{font-size:30px;line-height:1.4}
+ .mova-recruit .gallery-heading>p:last-child{font-size:16px;line-height:1.6}
+ .mova-recruit .gallery-heading br,.mova-web-notes br{display:none}
+ .mova-recruit .detail-meta dt,.movera>.section:first-child>.detail-meta dt{font-size:12px;margin-bottom:12px}
+ .mova-recruit .detail-meta dd,.movera>.section:first-child>.detail-meta dd{font-size:16px;line-height:1.4}
+ .mova-recruit .detail-meta>div,.movera>.section:first-child>.detail-meta>div{padding:14px 12px;min-height:88px}
+ .mova-recruit .gallery-row.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ .mova-recruit .gallery-row.product-details,.mova-web-notes{grid-template-columns:1fr;gap:32px}
+ .mova-recruit .identity-details,.mova-recruit .application-details{margin-top:0}
+ .mova-recruit .brand-figure h3,.mova-recruit .mova-artwork h3{font-size:16px;line-height:1.4}
+ .mova-recruit .brand-figure .gallery-media img{object-fit:var(--fit,contain)}
+ .mova-web-notes p{font-size:16px;line-height:1.6}
+ .movera .direction-options .research-card{padding:20px;gap:20px}
+ .movera .direction-options p,.direction-note{font-size:16px;line-height:1.6}
+ .movera .strategy .research-card>p:last-child{font-size:16px}
+}
+@media(max-width:380px){.mova-recruit .gallery-intro .gallery-lead{font-size:24px}.mova-recruit .gallery-heading h2{font-size:27px}}

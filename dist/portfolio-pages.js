@@ -511,3 +511,49 @@ Object.assign(PORTFOLIO_PAGES, {
     }
   ]
 });
+
+// MOVA portfolio design outputs; surrounding case content stays semantic HTML.
+PORTFOLIO_PAGES.mova = [
+  {
+    "src": "assets/mova-recruit/web-overview.png",
+    "width": 1264,
+    "height": 711,
+    "alt": "MOVA 공식몰 첫 화면: 쇼룸·신상품·액세서리"
+  },
+  {
+    "src": "assets/mova-recruit/web-campaign.png",
+    "width": 600,
+    "height": 522,
+    "alt": "MOVA 시즌 행사와 매장 안내"
+  },
+  {
+    "src": "assets/mova-recruit/web-products.png",
+    "width": 640,
+    "height": 522,
+    "alt": "MOVA 추천 상품과 사이즈"
+  },
+  {
+    "src": "assets/mova-recruit/mobile-web.png",
+    "width": 304,
+    "height": 677,
+    "alt": "MOVA 세로형 모바일 웹 화면"
+  },
+  {
+    "src": "assets/mova-recruit/app-logo.png",
+    "width": 304,
+    "height": 677,
+    "alt": "MOVA 앱 시작 화면 로고"
+  },
+  {
+    "src": "assets/mova-recruit/app-message.png",
+    "width": 304,
+    "height": 677,
+    "alt": "MOVA 앱 시작 화면 브랜드 메시지"
+  },
+  {
+    "src": "assets/mova-recruit/story.png",
+    "width": 304,
+    "height": 677,
+    "alt": "MOVA 이미지형 브랜드 화면"
+  }
+];

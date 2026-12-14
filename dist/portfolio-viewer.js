@@ -34,7 +34,9 @@
     image.alt = item.alt;
     image.width = item.width;
     image.height = item.height;
-    viewer.querySelector('h2').textContent = `${slug.startsWith('oliveyoung') ? 'OLIVE YOUNG · SKINSCAN' : 'ITHINKSO'} · ${slug.endsWith('-team')?'팀 발표':'개인 작업'} · ${index + 1} / ${PORTFOLIO_PAGES[slug].length}`;
+    const title=slug==='mova'?'MOVA':slug.startsWith('oliveyoung')?'OLIVE YOUNG · SKINSCAN':'ITHINKSO';
+    const collection=slug==='mova'?'디자인 결과물':slug.endsWith('-team')?'팀 발표':'개인 작업';
+    viewer.querySelector('h2').textContent = `${title} · ${collection} · ${index + 1} / ${PORTFOLIO_PAGES[slug].length}`;
     control('prev').disabled = index === 0;
     control('next').disabled = index === PORTFOLIO_PAGES[slug].length - 1;
     zoom = 1;

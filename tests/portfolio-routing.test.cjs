@@ -38,3 +38,29 @@ test('existing primary routes stay intact',()=>{
   for(const [route,key] of [['#home','home'],['#/work','work'],['#/about','about'],['#/work/mova','mova'],['#/work/movera','movera']])
     assert.equal(api.pageFromHash(route),key);
 });
+
+vm.runInContext(fs.readFileSync('dist/gallery.js','utf8')+'\n'+
+  slice('function movera()', '\nlet currentPage=')+'\n'+
+  'globalThis.recruitCases={mova:renderMovaGallery,movera};',context);
+
+test('MOVA outputs open in the existing viewer and retain all six gallery slides',()=>{
+  const html=context.recruitCases.mova();
+  const indices=[...html.matchAll(/data-case-image="mova" data-page-index="(\d+)"/g)].map(m=>Number(m[1]));
+  assert.deepEqual(indices,[0,1,2,3,4,5,6]);
+  assert.equal(api.pages.mova.length,7);
+  assert.equal((html.match(/data-asset="imgKeyVisual0[1-6]"/g)||[]).length,6);
+  for(const src of [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m=>m[1]))
+    assert.ok(fs.statSync('dist/'+src).size>0,src);
+  assert.doesNotMatch(html,/SELECTED VISUALS|콘텐츠와 디지털 접점/);
+});
+
+test('MOVERA explains the design decision between research and strategy without changing findings',()=>{
+  const html=context.recruitCases.movera();
+  const research=html.indexOf('>리서치</h2>'),decision=html.indexOf('>디자인 방향 설정</h2>'),strategy=html.indexOf('>전략</h2>');
+  assert.ok(research>=0&&research<decision&&decision<strategy);
+  assert.match(html,/리뷰 15건/);
+  assert.match(html,/리뷰 19건/);
+  assert.match(html,/긍정 8 · 중립 10 · 부정 1/);
+  assert.match(html,/아직 사용자 테스트는 진행하지 않았습니다/);
+  assert.match(html,/href="#\/work\/oliveyoung"/);
+});
