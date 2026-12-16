@@ -38,17 +38,17 @@ const ABOUT_ENTRIES=[
   {
     "label": "01 / 시작",
     "title": "오래된 관심을, 새로운 일로",
-    "body": "중학생 때 Photoshop을 혼자 익혔습니다. 온라인 판매 업무에서 상품을 촬영하고 보정해 상품 이미지와 배너, 구매·배송 안내 이미지를 만들었습니다. 오즈코딩스쿨 캠프에서는 브랜드 디자인과 Figma 화면 디자인을 배웠습니다."
+    "body": "중학생 때 Photoshop을 혼자 익혔습니다. 온라인 판매 업무에서 상품을 촬영하고 보정해 상품 이미지와 배너, 구매·배송 안내 이미지를 만들었습니다. \n오즈코딩스쿨 캠프에서는 브랜드 디자인과 Figma 화면 디자인을 배웠습니다."
   },
   {
     "label": "02 / 일하는 방식",
     "title": "설명에서 끝내지 않고, 직접 해볼 수 있게",
-    "body": "오픈 인원이 두 명에서 한 명으로 줄었을 때는 본사 매뉴얼을 기준으로 시간대별 업무를 정리해, 혼자 오픈해도 따라가면 되는 루틴을 만들었습니다. 엑셀 보고가 낯선 직원에게는 먼저 시범을 보여주고 직접 해보게 했습니다. 그날 바로 혼자 보고했습니다."
+    "body": "오픈 인원이 두 명에서 한 명으로 줄었을 때는 본사 매뉴얼을 기준으로 시간대별 업무를 정리해, 혼자 오픈해도 따라가면 되는 루틴을 만들었습니다. \n엑셀 보고가 낯선 직원에게는 먼저 시범을 보여주고 직접 해보게 했습니다. 그날 바로 혼자 보고했습니다."
   },
   {
     "label": "03 / 프로젝트 경험",
     "title": "만드는 즐거움에서, 목적에 맞는 표현으로",
-    "body": "세 프로젝트에서 팀원들과 리서치·분석을 진행하고, 그 결과를 바탕으로 기획 방향을 함께 정했습니다. 올리브영 스킨스캔에서는 기능을 발견하기 쉽도록 홈 배너와 띠배너를 제안했고, 아이띵소 리브랜딩에서는 브랜드 목업과 SNS 카드를 제작했습니다. 다독에서는 UI/UX 담당 팀원을 도와 화면과 문구를 보완했습니다. 시안 제작에는 AI를 활용했고, 결과가 기획 의도에 맞는지 확인하며 수정했습니다."
+    "body": "세 프로젝트에서 팀원들과 자료를 조사하고 분석해 기획 방향을 정했습니다.\n올리브영 스킨스캔에서는 사용자가 홈 화면에서 서비스를 쉽게 발견할 수 있도록 캐러셀 배너와 띠배너를 제안했습니다.\n아이띵소 리브랜딩에서는 브랜드 목업과 SNS 카드를 제작했습니다.\n다독에서는 팀원과 함께 패키지, 차량 래핑, 옥외광고 시안을 제작하고 웹 화면과 문구를 보완했습니다.\n시안 제작에 AI를 활용했으며, 기획 의도에 맞게 결과물을 선별하고 수정했습니다."
   }
 ];
 function aboutPage(){
@@ -74,7 +74,7 @@ function aboutPage(){
       </div>
     </section>
     <section class="about-selected" aria-labelledby="about-selected-title"><div class="about-section-heading"><p class="about-label">PROJECTS &amp; MY ROLE</p><h2 id="about-selected-title">프로젝트와 나의 역할</h2></div>
-      <div class="about-work-list">${ABOUT_ENTRIES.slice(4,7).map((item,i)=>i<2?`<a class="about-work-link" href="#/work/${i===0?'oliveyoung':'ithinkso'}" aria-label="${item.title} 케이스스터디 보기">${entry(item)}</a>`:entry(item,'about-work-pending')).join('')}</div>
+      <div class="about-work-list">${ABOUT_ENTRIES.slice(4,7).map((item,i)=>`<a class="about-work-link" href="#/work/${['oliveyoung','ithinkso','dadok'][i]}" aria-label="${item.title} 케이스스터디 보기">${entry(item)}</a>`).join('')}</div>
     </section>
     <section class="about-statement-page" aria-labelledby="statement-title">${heading('PERSONAL STATEMENT','자기소개서')}
       <h2 id="statement-title" class="about-statement-headline">온라인 판매 업무와 SPA 브랜드 점장을 거쳐, <br>부트캠프에서 디자인을 배웠습니다.</h2>

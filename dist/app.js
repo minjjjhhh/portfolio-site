@@ -12,10 +12,31 @@ const projects = [
   {slug:'movera',name:'MOVERA',year:'2026',field:'BX 디자인 · UX 리서치',description:'SPA 패션 브랜드 기획 및 랜딩페이지 콘셉트',workDescription:'브랜드 기획',tools:'Figma · ChatGPT(Work)',landingImage:'movera-landing-20261215.png',workImage:'movera-work.png',categories:['Branding','Strategy & Research']},
   {slug:'oliveyoung',name:'OLIVE YOUNG · SKINSCAN',caseTitle:'OLIVE YOUNG',year:'2026',field:'UI/UX 디자인',description:'기능 발견·진입 경험 개선',tools:'Figma · ChatGPT(Work)',landingImage:'oliveyoung-cover.png',workImage:'oliveyoung-cover.png',categories:['UI/UX Design','Strategy & Research'],intro:"고객의 목소리를 바탕으로, 피부 분석 서비스 ‘스킨스캔’을<br>더 쉽게 발견하고 이용하도록 제안한 UX/UI 리디자인 프로젝트",meta:[['PROJECT','VOC 기반 UX/UI 리디자인'],['MY ROLE','배너 기획 · 시안 보완'],['RESEARCH','팀 VOC 66건 · 설문 22명'],['OUTPUT','홈 메인·띠배너 시안']]},
   {slug:'ithinkso',name:'ITHINKSO',year:'2026',field:'브랜딩 · 웹 디자인',description:'리브랜딩 · 공식몰 리디자인',tools:'Figma · ChatGPT(Work) · Midjourney',landingImage:'ithinkso-cover.png',workImage:'ithinkso-cover.png',categories:['Branding','UI/UX Design','Website Design','Strategy & Research'],intro:"아이띵소의 브랜드 방향성을 정리하고,<br>비주얼 콘텐츠와 공식 온라인몰을 새롭게 제안한 리브랜딩 프로젝트",meta:[['PROJECT','리브랜딩 · 공식몰 리디자인'],['MY ROLE','목업 · SNS · AI 이미지'],['RESEARCH','팀 설문 37명 · 후기 115건'],['OUTPUT','목업 · SNS 콘텐츠 시안']]},
-  {slug:'dadok',name:'DADOK · 다독',year:'2026',field:'브랜딩 · UI/UX 디자인',description:'도서 대여·독서 기록 서비스',tools:'Figma · ChatGPT(Work)',categories:['Branding','UI/UX Design'],pending:true}
+  {slug:'dadok',name:'DADOK · 다독',year:'2026',field:'브랜딩 · UI/UX 디자인',description:'도서 대여·독서 기록 서비스',tools:'Figma · 생성형 AI',landingImage:'dadok-home-20261216.png',workImage:'dadok-work-20261216.png',categories:['Branding','UI/UX Design']}
 ];
 
 const CASE_STUDIES = {
+  dadok: {
+    eyebrow: 'TEAM PROJECT / INDIVIDUAL PORTFOLIO',
+    title: 'DADOK · 다독',
+    intro: '종이책은 집 앞으로 받아 보고,\n밖에서는 같은 책을 전자책으로 이어 읽는 독서 구독 서비스입니다.',
+    meta: [['PROJECT','5인 팀 프로젝트'],['MY ROLE','브랜딩 · 앱 화면 제작 지원'],['OUTPUT','배송 가방 · 차량 래핑 · 옥외광고'],['YEAR','2026']],
+    note: '민지혜의 개인 작업과 공동 제작 과정을 담았어요. 팀 자료는 C안 미리보기로 볼 수 있어요.',
+    switchLabel: '팀 자료 보기 ↗',
+    bottomSwitchLabel: '팀 작업 보기 →',
+    switchHref: '#/work/dadok/team'
+  },
+  'dadok-team': {
+    eyebrow: 'TEAM PROJECT / PORTFOLIO C · PREVIEW',
+    title: 'DADOK · 다독',
+    intro: '종이책은 집 앞으로 받아 보고,\n밖에서는 같은 책을 전자책으로 이어 읽는 독서 구독 서비스입니다.',
+    meta: [['PROJECT', 'Team Project'], ['FIELD', 'Brand Identity · UX/UI Design'], ['TEAM', '5인'], ['YEAR', '2026']],
+    note: '팀 프로젝트를 포트폴리오용으로 재구성한 C안입니다. 팀에서 추가 보완할 예정입니다.',
+    switchLabel: '← 개인 작업 보기',
+    switchHref: '#/work/dadok',
+    extraReturn: true,
+    materialsLabel: '팀 포트폴리오 C안'
+  },
   "oliveyoung": {
     "eyebrow": "SELECTED WORK    /    PERSONAL CASE STUDY",
     "title": "OLIVE YOUNG",
@@ -131,7 +152,7 @@ function projectCard(p, i, work=false) {
   const href=`#/work/${p.slug}`;
   const image=work?p.workImage:p.landingImage;
   const pendingDetails=!!p.pending;
-  const body=`<div class="project-visual${image?' has-image':''}${p.slug==='mova'?' mova-visual':''}" ${pendingDetails?'':`data-cursor="View Project ↗"`}>${image?`<img class="project-image" src="assets/${image}" loading="lazy" alt="${name} ${work?'프로젝트 대표 표지':'브랜드 비주얼'}">${p.slug==='mova'?'<div class="project-image-shade" aria-hidden="true"></div>':''}`:'<span class="placeholder-label">준비 중 · COMING SOON</span>'}${p.pending?'':`<div class="marquee" aria-hidden="true"><div class="marquee-track">${Array.from({length:8},()=>`<span>${name} · ${p.year} ·</span>`).join('')}</div></div>`}</div>
+  const body=`<div class="project-visual${image?' has-image':''}${p.slug==='mova'?' mova-visual':''}" ${pendingDetails?'':`data-cursor="View Project ↗"`}>${image?`<img class="project-image" src="assets/${image}" loading="lazy" alt="${name} ${work?'프로젝트 대표 표지':'브랜드 비주얼'}">${p.slug==='mova'?'<div class="project-image-shade" aria-hidden="true"></div>':''}`:'<span class="placeholder-label">준비 중 · COMING SOON</span>'}${pendingDetails?'':`<div class="marquee" aria-hidden="true"><div class="marquee-track">${Array.from({length:8},()=>`<span>${name} · ${p.year} ·</span>`).join('')}</div></div>`}</div>
     <div class="project-info"><h3>${name}</h3><div class="project-meta"><span>${p.field}</span><span>${work?(p.workDescription||p.description):p.description}</span>${work?'</div><div class="project-meta">':''}<span>${p.tools}</span><span>${p.year}</span><span class="project-link">${pendingDetails?'진행 중 · 준비 중':work?'상세 보기 ↗':'프로젝트 상세 보기 ↗'}</span></div></div>`;
   const attrs=`class="project-card reveal${pendingDetails?' is-pending':''}" data-project="${p.slug}" style="--delay:${i%2*.1}s"`;
   return pendingDetails?`<article ${attrs} aria-label="${name} 준비 중">${body}</article>`:`<a ${attrs} href="${href}" aria-label="${name} 프로젝트 상세 보기">${body}</a>`;
@@ -169,7 +190,6 @@ function landing() {
       </div></div>
     </section>
     <section class="section featured" id="work" aria-labelledby="work-title"><a class="section-heading reveal" href="#/work"><h2 id="work-title" class="roll">FEATURED PROJECTS</h2><p>브랜딩부터 웹, UI/UX까지 작업한 프로젝트</p></a><div class="project-grid">${projects.map((p,i)=>projectCard(p,i)).join('')}</div></section>
-    <section class="section" id="services" aria-labelledby="services-title"><div class="section-heading reveal"><h2 id="services-title">What I Do</h2><p>브랜드의 첫인상부터 상품을 만나는 화면까지</p></div><div class="service-grid">${services.map(([title,tags,desc],i)=>`<article class="service-card reveal" style="--delay:${i%2*.1}s"><div class="service-visual"><img src="assets/${images[i]}.png" width="${i===1?1672:1536}" height="${i===1?941:1024}" loading="lazy" alt="${escapeHTML(title)} 디자인 작업 이미지" data-parallax></div><h3>${escapeHTML(title)}</h3><div class="service-detail"><div class="tags">${tags.map(t=>`<span class="tag"><img src="assets/check.svg" width="24" height="24" alt="">${escapeHTML(t)}</span>`).join('')}</div><p>${escapeHTML(desc)}</p></div></article>`).join('')}</div></section>
     <section class="home-about-section" id="about" aria-label="민지혜 소개">
       <div class="home-about-banner">
         <div class="home-about-identity">
@@ -179,7 +199,8 @@ function landing() {
         </div>
         <a class="home-about-button roll" href="#/about">ABOUT ME ↗</a>
       </div>
-    </section>${contact()}${footer()}`;
+    </section>
+    <section class="section" id="services" aria-labelledby="services-title"><div class="section-heading reveal"><h2 id="services-title">What I Do</h2><p>브랜드의 첫인상부터 상품을 만나는 화면까지</p></div><div class="service-grid">${services.map(([title,tags,desc],i)=>`<article class="service-card reveal" style="--delay:${i%2*.1}s"><div class="service-visual"><img src="assets/${images[i]}.png" width="${i===1?1672:1536}" height="${i===1?941:1024}" loading="lazy" alt="${escapeHTML(title)} 디자인 작업 이미지" data-parallax></div><h3>${escapeHTML(title)}</h3><div class="service-detail"><div class="tags">${tags.map(t=>`<span class="tag"><img src="assets/check.svg" width="24" height="24" alt="">${escapeHTML(t)}</span>`).join('')}</div><p>${escapeHTML(desc)}</p></div></article>`).join('')}</div></section>${contact()}${footer()}`;
 }
 
 function work() {
@@ -195,18 +216,18 @@ function portfolioCase(key) {
   const detail=CASE_STUDIES[key];
   const pages=PORTFOLIO_PAGES[key];
   const switchLink=`<a class="case-materials-link" href="${detail.switchHref}">${escapeHTML(detail.switchLabel)}</a>`;
-  return `<article class="case-study portfolio-case" id="case-top">
+  return `<article class="case-study portfolio-case${key.startsWith('dadok')?' dadok-preview':''}" id="case-top">
     <section class="section case-intro">
       <p class="case-eyebrow reveal">${escapeHTML(detail.eyebrow)}</p>
       <h1 class="work-title reveal">${escapeHTML(detail.title)}</h1>
       <p class="work-description reveal">${escapeHTML(detail.intro).replace(/\n/g,'<br> ')}</p>
       <div class="case-summary">${detailMeta(detail.meta)}<div class="case-materials-row"><p class="shared-role reveal">${escapeHTML(detail.note)}</p>${switchLink}</div></div>
     </section>
-    <section class="portfolio-pages" aria-label="${escapeHTML(project.name)} ${key.endsWith('-team')?'팀 발표 자료':'개인 포트폴리오'}">
+    <section class="portfolio-pages" aria-label="${escapeHTML(project.name)} ${escapeHTML(detail.materialsLabel||(key.endsWith('-team')?'팀 발표 자료':'개인 포트폴리오'))}">
       <h2 class="sr-only">${escapeHTML(project.name)} 케이스스터디 본문</h2>
       ${pages.map((page,i)=>`<figure class="portfolio-page"><button type="button" class="portfolio-page-open" data-case-image="${key}" data-page-index="${i}" aria-label="${escapeHTML(page.alt)} 확대 보기"><img src="${page.src}" width="${page.width}" height="${page.height}" loading="${i===0?'eager':'lazy'}" decoding="async" alt="${escapeHTML(page.alt)}"></button></figure>`).join('')}
     </section>
-    <nav class="case-materials-bottom section" aria-label="개인 작업과 팀 자료 전환">${switchLink}</nav>
+    <nav class="case-materials-bottom section" aria-label="개인 작업과 팀 자료 전환">${detail.extraReturn?'<a class="case-materials-link" href="#/work">← Work로 돌아가기</a>':''}${detail.bottomSwitchLabel?switchLink.replace(escapeHTML(detail.switchLabel),escapeHTML(detail.bottomSwitchLabel)):switchLink}</nav>
   </article>${caseNavigation(slug==='oliveyoung'?'ithinkso':'mova')}${contact()}${footer()}`;
 }
 
@@ -233,20 +254,63 @@ function movera() {
 </article>${caseNavigation('oliveyoung')}${contact()}${footer()}`;
 }
 
-let currentPage='',routeBusy=false,observer=null,reading=[];
-function pageFromHash(hash){const path=hash.split('?')[0];return path==='#/work/oliveyoung/team'?'oliveyoung-team':path==='#/work/ithinkso/team'?'ithinkso-team':path==='#/about'?'about':path==='#/work/oliveyoung'?'oliveyoung':path==='#/work/ithinkso'?'ithinkso':path==='#/work/movera'?'movera':path==='#/work/mova'||path==='#/case'?'mova':path==='#/work'?'work':'home';}
+let currentPage='',routeBusy=false,observer=null,reading=[],queuedNavigation=null;
+const navigation=createPortfolioNavigation({history,location,storage:sessionStorage});
+function captureNavigation(){
+  navigation.capture({x:window.scrollX,y:window.scrollY,filter:main.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter||'All',filterScroll:main.querySelector('.filters')?.scrollLeft||0});
+}
+async function restoreNavigation(saved){
+  if(currentPage==='work'){
+    const button=[...main.querySelectorAll('[data-filter]')].find(n=>n.dataset.filter===saved.filter);
+    button?.click();
+    const filters=main.querySelector('.filters');if(filters)filters.scrollLeft=saved.filterScroll||0;
+  }
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  window.scrollTo({left:saved.x||0,top:saved.y||0,behavior:'instant'});
+}
+
+function pageFromHash(hash){const path=hash.split('?')[0];if(path==='#/work/dadok/team')return 'dadok-team';if(path==='#/work/dadok')return 'dadok';return path==='#/work/oliveyoung/team'?'oliveyoung-team':path==='#/work/ithinkso/team'?'ithinkso-team':path==='#/about'?'about':path==='#/work/oliveyoung'?'oliveyoung':path==='#/work/ithinkso'?'ithinkso':path==='#/work/movera'?'movera':path==='#/work/mova'||path==='#/case'?'mova':path==='#/work'?'work':'home';}
 function makeRolling(root=document){root.querySelectorAll('.roll:not([data-roll-ready])').forEach(el=>{const value=el.textContent.trim();el.dataset.rollReady='true';if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',value);const outer=document.createElement('span');outer.className='roll-text';outer.setAttribute('aria-hidden','true');let groups=[value];if(el.matches('[data-filter]')){outer.classList.add('multiline');if(value==='UI/UX Design')groups=['UI/UX','Design'];if(value==='Website Design')groups=['Website','Design'];if(value==='Strategy & Research')groups=['Strategy &','Research'];}let idx=0;for(const group of groups){const line=document.createElement('span');line.className='roll-line';graphemes(group).forEach(c=>{const letter=document.createElement('span');letter.className='roll-letter';letter.style.setProperty('--i',idx++);for(const cls of ['roll-front','roll-back']){const span=document.createElement('span');span.className=cls;span.textContent=c===' '?'\u00a0':c;letter.append(span);}line.append(letter);});outer.append(line);}el.replaceChildren(outer);});}
 function splitReadText(el){el.setAttribute('aria-label',el.textContent);const fragment=document.createDocumentFragment();for(const node of [...el.childNodes]){if(node.nodeType===Node.ELEMENT_NODE){fragment.append(node.cloneNode(true));continue;}for(const word of (node.textContent||'').split(/(\s+)/)){if(!word)continue;if(/^\s+$/.test(word)){fragment.append(document.createTextNode(word));continue;}const group=document.createElement('span');group.className='read-word';group.setAttribute('aria-hidden','true');for(const char of graphemes(word)){const c=document.createElement('span');c.className='read-char';c.textContent=char;group.append(c);}fragment.append(group);}}el.replaceChildren(fragment);return {el,chars:[...el.querySelectorAll('.read-char')]};}
 function initView(){main.querySelectorAll('.work-title').forEach(el=>{const label=el.textContent;el.setAttribute('aria-label',label);let i=0;el.innerHTML=label.split(' ').map(word=>'<span class="title-word" aria-hidden="true">'+graphemes(word).map(c=>'<span class="title-char" style="--i:'+(i++)+'">'+escapeHTML(c)+'</span>').join('')+'</span>').join(' ');});makeRolling();initFooterMotion();initGallery();observer?.disconnect();observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target);}},{threshold:.08,rootMargin:'0px 0px -5% 0px'});main.querySelectorAll('.reveal').forEach(el=>observer.observe(el));reading=[...main.querySelectorAll('.read-text')].filter(el=>!el.closest('#about')).map(splitReadText);initForm();updateScroll();document.title='민지혜 | 디자인 포트폴리오';document.body.dataset.page=currentPage;document.querySelectorAll('.header nav a').forEach(a=>{const active=a.getAttribute('href')===(currentPage==='home'?'#home':currentPage==='about'?'#/about':'#/work');if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 function render(page){currentPage=page;main.innerHTML=page==='about'?aboutPage():page==='work'?work():page==='mova'?mova():page==='movera'?movera():Object.hasOwn(CASE_STUDIES,page)?portfolioCase(page):landing();initView();}
-async function go(hash,replace=false){if(routeBusy)return;const targetPage=pageFromHash(hash);closeMenu();cursor.classList.remove('visible');if(targetPage!==currentPage){routeBusy=true;const cover=document.querySelector('.transition-cover');if(!reduceMotion.matches){cover.className='transition-cover enter';await new Promise(r=>setTimeout(r,450));}render(targetPage);window.scrollTo({top:0,behavior:'instant'});if(!reduceMotion.matches){await new Promise(r=>requestAnimationFrame(r));cover.className='transition-cover exit';setTimeout(()=>{cover.className='transition-cover';},650);}routeBusy=false;main.focus({preventScroll:true});}if(replace)history.replaceState(null,'',hash);else if(location.hash!==hash)history.pushState(null,'',hash);if(hash==='#/about'){window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});}else if(targetPage==='home'&&['#home','#about','#contact','#work'].includes(hash)){const target=main.querySelector(hash);target?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'start'});}else if(hash==='#contact'){main.querySelector('#contact')?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});}}
+async function go(hash,replace=false,traverse=false){
+  if(routeBusy){queuedNavigation={hash,replace,traverse};return;}
+  captureNavigation();
+  routeBusy=true;
+  const saved=navigation.start(hash,{replace,traverse});
+  const targetPage=pageFromHash(hash);
+  closeMenu();cursor.classList.remove('visible');
+  try{
+    if(targetPage!==currentPage){
+      const cover=document.querySelector('.transition-cover');
+      if(!reduceMotion.matches){cover.className='transition-cover enter';await new Promise(r=>setTimeout(r,450));}
+      render(targetPage);
+      window.scrollTo({top:0,behavior:'instant'});
+      if(saved)await restoreNavigation(saved);
+      if(!reduceMotion.matches){await new Promise(r=>requestAnimationFrame(r));cover.className='transition-cover exit';setTimeout(()=>{cover.className='transition-cover';},650);}
+      main.focus({preventScroll:true});
+    }else if(saved)await restoreNavigation(saved);
+    if(!saved){
+      if(hash==='#/about')window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});
+      else if(targetPage==='home'&&['#home','#about','#contact','#work'].includes(hash))main.querySelector(hash)?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'start'});
+      else if(hash==='#contact')main.querySelector('#contact')?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});
+    }
+  }finally{
+    routeBusy=false;
+    captureNavigation();
+    const next=queuedNavigation;queuedNavigation=null;
+    if(next)go(next.hash,next.replace,next.traverse);
+  }
+}
 const toggle=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');
 function closeMenu(){document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');mobileMenu.inert=true;}
 toggle.addEventListener('click',()=>{const open=!document.body.classList.contains('menu-open');document.body.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');mobileMenu.inert=!open;if(open)setTimeout(()=>mobileMenu.querySelector('a').focus(),150);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();toggle.focus();}if(e.key==='Tab'&&document.body.classList.contains('menu-open')){const links=[toggle,...mobileMenu.querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();links[0].focus();}}});
 document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link&&link.getAttribute('href')!=='#main'&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();let hash=link.getAttribute('href');if(hash==='#contact'&&currentPage!=='home'){closeMenu();main.querySelector('#contact')?.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});return;}go(hash);}const filter=e.target.closest('[data-filter]');if(filter){main.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filter)));const category=filter.dataset.filter;let shown=0;main.querySelectorAll('[data-project]').forEach(c=>{const p=projects.find(p=>p.slug===c.dataset.project);c.hidden=category!=='All'&&!p.categories.includes(category);if(!c.hidden){shown++;c.classList.remove('filter-enter');requestAnimationFrame(()=>c.classList.add('filter-enter'));}c.classList.add('in-view');});main.querySelector('.empty-state').hidden=shown>0;}const info=e.target.closest('[data-info]');if(info)showInfo(info.dataset.info);});
-window.addEventListener('popstate',()=>go(location.hash||'#home',true));
-window.addEventListener('hashchange',()=>go(location.hash||'#home',true));
+window.addEventListener('popstate',()=>go(location.hash||'#home',true,true));
+window.addEventListener('hashchange',()=>{const hash=location.hash||'#home';if(hash!==navigation.hash)go(hash,true,true);});
+window.addEventListener('pagehide',()=>{if(!routeBusy)captureNavigation();});
 const dialog=document.querySelector('dialog');dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 function showInfo(type){const messages={privacy:['Privacy Policy','문의 폼에 입력한 이름, 이메일, 문의 유형 및 문의 내용은 Formspree로 전송되어 저장되고 문의 수신 이메일로 전달됩니다. 작성한 내용은 문의 확인과 답변에 사용됩니다. 별도의 분석 쿠키는 사용하지 않습니다.'],terms:['Terms & Conditions','이 포트폴리오의 디자인과 콘텐츠를 무단으로 재배포하지 말아 주세요.'],instagram:['Instagram','Instagram 계정 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],profile:['Profile','프로필 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.'],youtube:['YouTube','YouTube 채널 링크를 준비하고 있습니다. 문의는 '+CONTACT_EMAIL+'으로 보내 주세요.']};const [title,body]=messages[type]||messages.profile;dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();}
 function initForm(){
@@ -282,11 +346,12 @@ function initForm(){
   });
 }
 let pendingScroll=false;function updateScroll(){pendingScroll=false;const topButton=document.querySelector('.case-back-top');if(topButton)topButton.hidden=scrollY<700;document.querySelector('.header').classList.toggle('is-scrolled',scrollY>20);if(!reduceMotion.matches){main.querySelectorAll('[data-parallax]').forEach(img=>{const rect=img.parentElement.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight){const n=(innerHeight/2-rect.top-rect.height/2)/innerHeight;img.style.setProperty('--parallax',Math.max(-22,Math.min(22,n*32))+'px');}});}for(const {el,chars}of reading){const rect=el.getBoundingClientRect();const progress=reduceMotion.matches?1:Math.max(0,Math.min(1,(innerHeight*.92-rect.top)/(innerHeight*.42+rect.height)));chars.forEach((c,i)=>c.classList.toggle('is-lit',i/chars.length<progress));}}
-addEventListener('scroll',()=>{if(!pendingScroll){pendingScroll=true;requestAnimationFrame(updateScroll);}},{passive:true});addEventListener('resize',updateScroll);
+addEventListener('scroll',()=>{if(!routeBusy)captureNavigation();if(!pendingScroll){pendingScroll=true;requestAnimationFrame(updateScroll);}},{passive:true});addEventListener('resize',updateScroll);
 const cursor=document.querySelector('.project-cursor');let pointer={x:0,y:0},cursorPoint={x:0,y:0},cursorRAF=0;
 function followCursor(){cursorPoint.x+=(pointer.x-cursorPoint.x)*.2;cursorPoint.y+=(pointer.y-cursorPoint.y)*.2;cursor.style.translate=`${cursorPoint.x}px ${cursorPoint.y}px`;if(cursor.classList.contains('visible'))cursorRAF=requestAnimationFrame(followCursor);else cursorRAF=0;}
 document.addEventListener('pointermove',e=>{if(!finePointer.matches||reduceMotion.matches)return;pointer={x:e.clientX,y:e.clientY};const target=e.target.closest('[data-cursor]');if(target){cursor.querySelector('span').textContent=target.dataset.cursor;if(!cursor.classList.contains('visible')){cursorPoint={...pointer};cursor.classList.add('visible');}if(!cursorRAF)followCursor();}else cursor.classList.remove('visible');},{passive:true});document.addEventListener('pointerleave',()=>cursor.classList.remove('visible'));
-render(pageFromHash(location.hash));document.fonts.ready.then(()=>{updateScroll();if(['#about','#contact'].includes(location.hash))main.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});});
+const initialNavigation=navigation.read();
+render(pageFromHash(location.hash));document.fonts.ready.then(async()=>{if(initialNavigation)await restoreNavigation(initialNavigation);else if(['#about','#contact'].includes(location.hash))main.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});updateScroll();});
 
 function initFooterMotion(){
   const name=main.querySelector('.footer-name');

@@ -72,6 +72,7 @@ body.menu-open .case-back-top,body:has(dialog[open]) .case-back-top{display:none
 .portfolio-case .case-intro>.work-title{margin-bottom:32px}
 .portfolio-case .case-intro>.work-description{margin-bottom:36px}
 .portfolio-case .case-intro>.work-description{font-size:34px;line-height:1.412;color:#434343}
+.dadok-preview .case-intro>.work-description{word-break:keep-all;overflow-wrap:anywhere}
 .portfolio-case .detail-meta{gap:16px}
 .portfolio-case .detail-meta>div{padding:15px 18px;min-height:94px}
 .portfolio-case .detail-meta dt{font-size:16px;margin-bottom:16px;color:#50575b}
@@ -81,6 +82,7 @@ body.menu-open .case-back-top,body:has(dialog[open]) .case-back-top{display:none
 .case-materials-link{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:16px 24px;min-width:288px;background:#034f70;color:white;border:1px solid #034f70;border-radius:8px;font-size:19px;font-weight:600;line-height:1.4;text-align:center;transition:background .2s}
 .case-materials-link:hover{background:#132f45}
 .case-materials-bottom{display:flex;justify-content:center;padding-block:32px 60px}
+.dadok-preview .case-materials-bottom{align-items:center}
 .portfolio-case .portfolio-pages{padding-bottom:0}
 @media(min-width:1441px){
  .portfolio-case .case-intro{padding-top:calc(49 * var(--wide-unit));padding-bottom:calc(52 * var(--wide-unit))}
