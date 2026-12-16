@@ -33,7 +33,7 @@ const ABOUT_ENTRIES=[
   {
     "label": "비즈니스 기반 신규 브랜드 런칭",
     "title": "DADOK 도서 대여 서비스",
-    "body": "UI·UX 화면·문구 보완"
+    "body": "패키지 · 차량 래핑 ·\n옥외광고 시안 공동 제작"
   },
   {
     "label": "01 / 시작",
