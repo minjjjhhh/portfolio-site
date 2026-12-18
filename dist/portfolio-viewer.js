@@ -35,7 +35,7 @@
     image.width = item.width;
     image.height = item.height;
     const title=slug.startsWith('dadok')?'DADOK · 다독':slug==='mova'?'MOVA':slug.startsWith('oliveyoung')?'OLIVE YOUNG · SKINSCAN':'ITHINKSO';
-    const collection=slug==='dadok-team'?'팀 포트폴리오 C안':slug==='mova'?'디자인 결과물':slug.endsWith('-team')?'팀 발표':'개인 작업';
+    const collection=slug==='dadok-team'?'팀 포트폴리오':slug==='mova'?'디자인 결과물':slug.endsWith('-team')?'팀 발표':'개인 작업';
     viewer.querySelector('h2').textContent = `${title} · ${collection} · ${index + 1} / ${PORTFOLIO_PAGES[slug].length}`;
     control('prev').disabled = index === 0;
     control('next').disabled = index === PORTFOLIO_PAGES[slug].length - 1;

@@ -558,168 +558,169 @@ PORTFOLIO_PAGES.mova = [
   }
 ];
 
-// Unpublished DADOK portfolio C: section 8218:225, ordered 01–23.
+// DADOK Final: 1264px artboard, spacing preserved between sections.
 PORTFOLIO_PAGES['dadok-team'] = [
   {
-    "src": "assets/dadok-team-c/page-01.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 01 · 표지 · 출근길에 만나는 다독",
-    "figmaNodeId": "8218:226"
+    "src": "assets/dadok-team/page-01.png",
+    "width": 1778,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 지하철 광고",
+    "figmaNodeId": "8314:192",
+    "frameWidth": 1185,
+    "gap": 55.739
   },
   {
-    "src": "assets/dadok-team-c/page-02.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 02 · 개요 · 무엇을 하는 서비스인가",
-    "figmaNodeId": "8218:233"
+    "src": "assets/dadok-team/page-02.png",
+    "width": 1778,
+    "height": 958,
+    "alt": "다독 팀 작업 · 독서 구독 서비스 소개와 설문",
+    "figmaNodeId": "8314:193",
+    "frameWidth": 1185,
+    "gap": 0
   },
   {
-    "src": "assets/dadok-team-c/page-03.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 03 · 출발점 · 가방 속 무거운 책",
-    "figmaNodeId": "8218:250"
+    "src": "assets/dadok-team/page-03.png",
+    "width": 1778,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 심볼과 로고",
+    "figmaNodeId": "8314:204",
+    "frameWidth": 1185,
+    "gap": 56.178
   },
   {
-    "src": "assets/dadok-team-c/page-04.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 04 · 조사 · 반납이 가장 번거롭다",
-    "figmaNodeId": "8218:258"
+    "src": "assets/dadok-team/page-04.png",
+    "width": 1778,
+    "height": 1679,
+    "alt": "다독 팀 작업 · 서체",
+    "figmaNodeId": "8314:254",
+    "frameWidth": 1185,
+    "gap": 42.133
   },
   {
-    "src": "assets/dadok-team-c/page-05.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 05 빈자리 · 둘을 잇는 곳이 없었다",
-    "figmaNodeId": "8221:205"
+    "src": "assets/dadok-team/page-05.png",
+    "width": 1778,
+    "height": 1194,
+    "alt": "다독 팀 작업 · 컬러 시스템",
+    "figmaNodeId": "8314:522",
+    "frameWidth": 1185,
+    "gap": 42.133
   },
   {
-    "src": "assets/dadok-team-c/page-06.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 06 · 이름 · 다독 多讀 · 다독이다",
-    "figmaNodeId": "8218:292"
+    "src": "assets/dadok-team/page-06.png",
+    "width": 1791,
+    "height": 3478,
+    "alt": "다독 팀 작업 · 아이콘과 앱 아이콘",
+    "figmaNodeId": "8314:630",
+    "frameWidth": 1193.558,
+    "gap": 84.266
   },
   {
-    "src": "assets/dadok-team-c/page-07.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 07 · 미션·성격 · 읽던 자리를 잃지 않게",
-    "figmaNodeId": "8218:304"
+    "src": "assets/dadok-team/page-07.png",
+    "width": 1791,
+    "height": 1194,
+    "alt": "다독 팀 작업 · 앱 홈 목업",
+    "figmaNodeId": "8314:1054",
+    "frameWidth": 1193.558,
+    "gap": 84.267
   },
   {
-    "src": "assets/dadok-team-c/page-08.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 08 · 무드보드와 최종 방향",
-    "figmaNodeId": "8220:205"
+    "src": "assets/dadok-team/page-08.png",
+    "width": 1791,
+    "height": 1185,
+    "alt": "다독 팀 작업 · 홈·기록·반납 화면",
+    "figmaNodeId": "8314:1056",
+    "frameWidth": 1193.558,
+    "gap": 42.133
   },
   {
-    "src": "assets/dadok-team-c/page-09.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 09 · 로고 · 심볼과 워드마크",
-    "figmaNodeId": "8218:320"
+    "src": "assets/dadok-team/page-09.png",
+    "width": 1778,
+    "height": 4626,
+    "alt": "다독 팀 작업 · 웹사이트 디자인",
+    "figmaNodeId": "8314:2845",
+    "frameWidth": 1185,
+    "gap": 84.267
   },
   {
-    "src": "assets/dadok-team-c/page-10.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 10 · 서체·말투 · 정보는 산스, 문장은 세리프",
-    "figmaNodeId": "8218:3540"
+    "src": "assets/dadok-team/page-10.png",
+    "width": 1778,
+    "height": 1107,
+    "alt": "다독 팀 작업 · 옥외광고",
+    "figmaNodeId": "8314:3880",
+    "frameWidth": 1185,
+    "gap": 84.925
   },
   {
-    "src": "assets/dadok-team-c/page-11.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 11 · 컬러 · 초록 하나, 노랑은 한 곳만",
-    "figmaNodeId": "8218:3570"
+    "src": "assets/dadok-team/page-11.png",
+    "width": 1778,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 전광판",
+    "figmaNodeId": "8314:3887",
+    "frameWidth": 1185,
+    "gap": 42.133
   },
   {
-    "src": "assets/dadok-team-c/page-12.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 12 · 앱 아이콘 · 홈 화면 속 다독",
-    "figmaNodeId": "8218:3594"
+    "src": "assets/dadok-team/page-12.png",
+    "width": 1896,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 모바일 포스터",
+    "figmaNodeId": "8314:3889",
+    "frameWidth": 1264,
+    "gap": 42.134
   },
   {
-    "src": "assets/dadok-team-c/page-13.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 13 · 앱 홈 · 빌린 책이 한눈에",
-    "figmaNodeId": "8218:3609"
+    "src": "assets/dadok-team/page-13.png",
+    "width": 1778,
+    "height": 2341,
+    "alt": "다독 팀 작업 · 배송 차량",
+    "figmaNodeId": "8314:4265",
+    "frameWidth": 1185,
+    "gap": 45.425
   },
   {
-    "src": "assets/dadok-team-c/page-14.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 14 · 이어 읽기 · 집에서 종이책, 밖에서 전자책",
-    "figmaNodeId": "8218:3648"
+    "src": "assets/dadok-team/page-14.png",
+    "width": 1778,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 배송 트럭",
+    "figmaNodeId": "8314:4271",
+    "frameWidth": 1185,
+    "gap": 45.425
   },
   {
-    "src": "assets/dadok-team-c/page-15.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 15 · 반납·기록 · 돌려줘도 기록은 남아요",
-    "figmaNodeId": "8218:3660"
+    "src": "assets/dadok-team/page-15.png",
+    "width": 1778,
+    "height": 1107,
+    "alt": "다독 팀 작업 · 브랜드 패키지",
+    "figmaNodeId": "8314:4273",
+    "frameWidth": 1185,
+    "gap": 42.134
   },
   {
-    "src": "assets/dadok-team-c/page-16.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 16 · 반납 안내",
-    "figmaNodeId": "8218:7680"
+    "src": "assets/dadok-team/page-16.png",
+    "width": 1778,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 배송 가방과 도서",
+    "figmaNodeId": "8314:4277",
+    "frameWidth": 1185,
+    "gap": 42.132
   },
   {
-    "src": "assets/dadok-team-c/page-17.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 17 · 웹 · 상황에 맞게 편하게 읽으세요",
-    "figmaNodeId": "8218:7687"
+    "src": "assets/dadok-team/page-17.png",
+    "width": 1778,
+    "height": 1067,
+    "alt": "다독 팀 작업 · 앱 사용 장면",
+    "figmaNodeId": "8314:4279",
+    "frameWidth": 1185,
+    "gap": 45.426
   },
   {
-    "src": "assets/dadok-team-c/page-18.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 18 · 구독권 · 읽는 속도에 맞춰 고르는 구독",
-    "figmaNodeId": "8218:7691"
-  },
-  {
-    "src": "assets/dadok-team-c/page-19.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 19 · 옥외광고",
-    "figmaNodeId": "8218:8503"
-  },
-  {
-    "src": "assets/dadok-team-c/page-20.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 20 · 인스타그램",
-    "figmaNodeId": "8218:8526"
-  },
-  {
-    "src": "assets/dadok-team-c/page-21.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 21 · 배송 차량 · 다독의 얼굴",
-    "figmaNodeId": "8218:9133"
-  },
-  {
-    "src": "assets/dadok-team-c/page-22.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 22 · 웰컴 키트",
-    "figmaNodeId": "8218:9141"
-  },
-  {
-    "src": "assets/dadok-team-c/page-23.png",
-    "width": 1920,
-    "height": 1080,
-    "alt": "다독 C안 23 · 마무리 · 가볍게 읽다 보면",
-    "figmaNodeId": "8218:9161"
+    "src": "assets/dadok-team/page-18.png",
+    "width": 1794,
+    "height": 152,
+    "alt": "다독 팀 작업 · 팀원과 담당 역할",
+    "figmaNodeId": "8314:4280",
+    "frameWidth": 1195.533,
+    "gap": 0
   }
 ];
 

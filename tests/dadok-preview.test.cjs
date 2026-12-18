@@ -30,23 +30,24 @@ test('public DADOK cards open personal work and both public routes resolve',()=>
  for(const page of api.pages.dadok){const bytes=fs.readFileSync('dist/'+page.src);assert.equal(bytes.readUInt32BE(16),1264);assert.equal(bytes.readUInt32BE(20),711);}
 });
 
-test('DADOK renders exactly the 23 C slides at 1920×1080, with existing viewer and return links',()=>{
+test('DADOK renders the Final board at its native section proportions, with existing viewer and return links',()=>{
  const pages=api.pages['dadok-team'];
- assert.equal(pages.length,23);
+ assert.equal(pages.length,18);
  for(const [i,page] of pages.entries()){
-  assert.equal(page.src,`assets/dadok-team-c/page-${String(i+1).padStart(2,'0')}.png`);
+  assert.equal(page.src,`assets/dadok-team/page-${String(i+1).padStart(2,'0')}.png`);
   const bytes=fs.readFileSync('dist/'+page.src);
   assert.equal(bytes.subarray(1,4).toString(),'PNG');
-  assert.equal(bytes.readUInt32BE(16),1920);
-  assert.equal(bytes.readUInt32BE(20),1080);
-  assert.ok(page.figmaNodeId);
+  assert.equal(bytes.readUInt32BE(16),page.width);
+  assert.equal(bytes.readUInt32BE(20),page.height);
+  assert.ok(page.figmaNodeId && page.frameWidth <= 1264 && page.gap >= 0);
  }
  const html=api.portfolioCase('dadok-team');
- assert.equal((html.match(/data-case-image="dadok-team"/g)||[]).length,23);
+ assert.equal((html.match(/data-case-image="dadok-team"/g)||[]).length,18);
  assert.match(html.replace(/<br> /g,' '),/종이책은 집 앞으로 받아 보고, 밖에서는 같은 책을 전자책으로 이어 읽는 독서 구독 서비스입니다\./);
  assert.match(html,/5인/);
- assert.match(html,/팀 포트폴리오 C안/);
- assert.equal((html.match(/← Work로 돌아가기/g)||[]).length,1);
- assert.equal((html.match(/href="#\/work\/dadok"/g)||[]).length,2);
+ assert.match(html,/TEAM PROJECT \/ FINAL/);
+ assert.doesNotMatch(html,/C안|PREVIEW/);
+ assert.equal((html.match(/← Work로 돌아가기/g)||[]).length,2);
+ assert.equal((html.match(/href="#\/work\/dadok"/g)||[]).length,1);
  assert.doesNotMatch(html,/최종 발표자료|팀 발표 자료|download=|\.pdf/);
 });

@@ -21,21 +21,23 @@ const CASE_STUDIES = {
     title: 'DADOK · 다독',
     intro: '종이책은 집 앞으로 받아 보고,\n밖에서는 같은 책을 전자책으로 이어 읽는 독서 구독 서비스입니다.',
     meta: [['PROJECT','5인 팀 프로젝트'],['MY ROLE','브랜딩 · 앱 화면 제작 지원'],['OUTPUT','배송 가방 · 차량 래핑 · 옥외광고'],['YEAR','2026']],
-    note: '민지혜의 개인 작업과 공동 제작 과정을 담았어요. 팀 자료는 C안 미리보기로 볼 수 있어요.',
+    note: '민지혜의 개인 작업과 공동 제작 과정을 담았어요.',
     switchLabel: '팀 자료 보기 ↗',
+    extraReturn: true,
     bottomSwitchLabel: '팀 작업 보기 →',
     switchHref: '#/work/dadok/team'
   },
   'dadok-team': {
-    eyebrow: 'TEAM PROJECT / PORTFOLIO C · PREVIEW',
+    eyebrow: 'TEAM PROJECT / FINAL',
     title: 'DADOK · 다독',
     intro: '종이책은 집 앞으로 받아 보고,\n밖에서는 같은 책을 전자책으로 이어 읽는 독서 구독 서비스입니다.',
     meta: [['PROJECT', 'Team Project'], ['FIELD', 'Brand Identity · UX/UI Design'], ['TEAM', '5인'], ['YEAR', '2026']],
-    note: '팀 프로젝트를 포트폴리오용으로 재구성한 C안입니다. 팀에서 추가 보완할 예정입니다.',
+    note: '다독 팀이 함께 만든 브랜드와 앱, 웹, 배송 및 광고 디자인을 담았습니다.',
+    workLinkOnTop: true,
     switchLabel: '← 개인 작업 보기',
     switchHref: '#/work/dadok',
     extraReturn: true,
-    materialsLabel: '팀 포트폴리오 C안'
+    materialsLabel: '팀 포트폴리오'
   },
   "oliveyoung": {
     "eyebrow": "SELECTED WORK    /    PERSONAL CASE STUDY",
@@ -215,19 +217,22 @@ function portfolioCase(key) {
   const project=projects.find(p=>p.slug===slug);
   const detail=CASE_STUDIES[key];
   const pages=PORTFOLIO_PAGES[key];
+  const workLink='<a class="case-materials-link" href="#/work">← Work로 돌아가기</a>';
   const switchLink=`<a class="case-materials-link" href="${detail.switchHref}">${escapeHTML(detail.switchLabel)}</a>`;
   return `<article class="case-study portfolio-case${key.startsWith('dadok')?' dadok-preview':''}" id="case-top">
     <section class="section case-intro">
       <p class="case-eyebrow reveal">${escapeHTML(detail.eyebrow)}</p>
       <h1 class="work-title reveal">${escapeHTML(detail.title)}</h1>
       <p class="work-description reveal">${escapeHTML(detail.intro).replace(/\n/g,'<br> ')}</p>
-      <div class="case-summary">${detailMeta(detail.meta)}<div class="case-materials-row"><p class="shared-role reveal">${escapeHTML(detail.note)}</p>${switchLink}</div></div>
+      <div class="case-summary">${detailMeta(detail.meta)}<div class="case-materials-row"><p class="shared-role reveal">${escapeHTML(detail.note)}</p>${detail.workLinkOnTop?workLink:switchLink}</div></div>
     </section>
     <section class="portfolio-pages" aria-label="${escapeHTML(project.name)} ${escapeHTML(detail.materialsLabel||(key.endsWith('-team')?'팀 발표 자료':'개인 포트폴리오'))}">
       <h2 class="sr-only">${escapeHTML(project.name)} 케이스스터디 본문</h2>
-      ${pages.map((page,i)=>`<figure class="portfolio-page"><button type="button" class="portfolio-page-open" data-case-image="${key}" data-page-index="${i}" aria-label="${escapeHTML(page.alt)} 확대 보기"><img src="${page.src}" width="${page.width}" height="${page.height}" loading="${i===0?'eager':'lazy'}" decoding="async" alt="${escapeHTML(page.alt)}"></button></figure>`).join('')}
+      ${key==='dadok-team'?'<div class="dadok-board">':''}
+      ${pages.map((page,i)=>`<figure class="portfolio-page"${page.frameWidth ? ` style="width:${page.frameWidth/1264*100}%;margin-top:${page.gap/1264*100}%"` : ''}><button type="button" class="portfolio-page-open" data-case-image="${key}" data-page-index="${i}" aria-label="${escapeHTML(page.alt)} 확대 보기"><img src="${page.src}" width="${page.width}" height="${page.height}" loading="${i===0?'eager':'lazy'}" decoding="async" alt="${escapeHTML(page.alt)}"></button></figure>`).join('')}
+      ${key==='dadok-team'?'<p>© 2026 Concept project</p></div>':''}
     </section>
-    <nav class="case-materials-bottom section" aria-label="개인 작업과 팀 자료 전환">${detail.extraReturn?'<a class="case-materials-link" href="#/work">← Work로 돌아가기</a>':''}${detail.bottomSwitchLabel?switchLink.replace(escapeHTML(detail.switchLabel),escapeHTML(detail.bottomSwitchLabel)):switchLink}</nav>
+    <nav class="case-materials-bottom section" aria-label="개인 작업과 팀 자료 전환">${detail.extraReturn?workLink:''}${detail.bottomSwitchLabel?switchLink.replace(escapeHTML(detail.switchLabel),escapeHTML(detail.bottomSwitchLabel)):switchLink}</nav>
   </article>${caseNavigation(slug==='oliveyoung'?'ithinkso':'mova')}${contact()}${footer()}`;
 }
 

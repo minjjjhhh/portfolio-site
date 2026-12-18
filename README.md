@@ -34,13 +34,13 @@ node --test tests/*.test.cjs
 2026-12-16 사용자의 공개 요청에 따라 다독·About·Home 변경과 방문 위치 복원을 함께 배포합니다.
 
 - 개인 상세: `http://127.0.0.1:4173/#/work/dadok` — Figma `8296:8483`의 개인 작업 21장.
-- 팀 상세: `http://127.0.0.1:4173/#/work/dadok/team` — C안 섹션 `8218:225`의 23장. A·B안과 외부 메모는 제외합니다.
-- 개인 장표는 `dist/assets/dadok-personal/page-01.png`~`page-21.png`에 원본 프레임 크기 1264×711로, 팀 장표는 `dist/assets/dadok-team-c/`에 1920×1080으로 관리합니다. 양쪽 모두 16:9이며 기존 확대 보기를 지원합니다.
+- 팀 상세: `http://127.0.0.1:4173/#/work/dadok/team` — Final 본문 `8314:190`의 18개 구간.
+- 개인 장표는 `dist/assets/dadok-personal/page-01.png`~`page-21.png`에 원본 프레임 크기 1264×711로, 팀 자료는 `dist/assets/dadok-team/`에서 구간별 원본 비율로 관리합니다. 양쪽 모두 기존 확대 보기를 지원합니다.
 - 순서·설명·원본 노드 ID는 `dist/portfolio-pages.js`의 `dadok` / `dadok-team` 목록에서 관리합니다.
 - Home·Work·About → 개인 상세 → 팀 상세 순서로 연결됩니다. 팀 상세에서 개인 상세 및 Work로 돌아갈 수 있습니다.
 - Home 표지는 배송 가방과 로고 이미지, Work 표지는 지하철 광고입니다. 도구 표기는 Figma · 생성형 AI입니다.
 - 공개 호스트에서도 다독 개인·팀 경로를 열 수 있으며 COMING SOON 제한을 해제했습니다.
-- 피그마 팀 상세 `8227:6462`에는 편집 가능한 C안 23장과 공통 Contact 컴포넌트를 사용했습니다.
+- 피그마 팀 상세 `8227:6462`에는 Final 본문과 공통 Contact 컴포넌트를 사용했습니다.
 - Home 순서는 **Hero → Featured Projects → About Me 띠배너 → What I Do → Contact → Footer**입니다.
 - About 자기소개서의 프로젝트 경험 문구는 2026-12-16 피그마 수정본을 반영했습니다.
 
