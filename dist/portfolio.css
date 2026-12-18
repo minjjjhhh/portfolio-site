@@ -116,3 +116,8 @@ body.menu-open .case-back-top,body:has(dialog[open]) .case-back-top{display:none
  .case-materials-link{width:100%;min-height:50px;font-size:16px;padding:14px 16px}
  .case-materials-bottom{padding-block:24px 32px}
 }
+
+/* Keep the original PNG in flow for loading, failed playback and reduced motion. */
+.motion-slide{position:relative;margin-inline:auto}
+.motion-slide video{position:absolute;left:0;width:100%;object-fit:fill;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){.motion-slide video.playing{opacity:1}}

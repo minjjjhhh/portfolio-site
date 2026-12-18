@@ -20,9 +20,87 @@
   let slug = '', index = 0, zoom = 1, opener = null, drag = null;
   const page = () => PORTFOLIO_PAGES[slug][index];
   const control = action => viewer.querySelector(`[data-viewer="${action}"]`);
+
+  // Each segment uses its vertical position and height in the source Figma frame.
+  const motionPages = {
+    dadok: {4: [['p04']], 6: [['p06']], 15: [['p15']]},
+    'dadok-team': {
+      3: [['t03']], 4: [['t04']],
+      6: [['t06a',816.333,737.992,2318.65], ['t06b',1580.658,737.992,2318.65]],
+      8: [['t08']],
+      9: [['t09a',822.258,737.992,3083.633], ['t09b',1586.583,711,3083.633], ['t09c',2323.916,759.717,3083.633]],
+      12: [['t12']]
+    }
+  };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clips = new Map();
+  const visible = new Set();
+  function playback(video) {
+    const active = visible.has(video) && !document.hidden && !reduced.matches &&
+      viewer.open === viewer.contains(video);
+    if (!active) { video.pause(); return; }
+    if (!video.hasAttribute('src')) video.src = clips.get(video);
+    video.play().catch(() => { if (video.paused) video.classList.remove('playing'); });
+  }
+  const watch = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!clips.has(target)) continue;
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+      playback(target);
+    }
+  });
+  function refreshPlayback() { clips.forEach((_, video) => playback(video)); }
+  document.addEventListener('visibilitychange', refreshPlayback);
+  reduced.addEventListener('change', refreshPlayback);
+  function discard(container) {
+    for (const video of clips.keys()) {
+      if (container && !container.contains(video)) continue;
+      watch.unobserve(video);
+      visible.delete(video);
+      clips.delete(video);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
+    }
+  }
+  function mount(container, segments) {
+    container.classList.add('motion-slide');
+    for (const [name, y=0, height=1, total=1] of segments) {
+      const video = document.createElement('video');
+      video.setAttribute('aria-hidden', 'true');
+      video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+      video.preload = 'none';
+      video.disablePictureInPicture = true;
+      video.style.top = (y / total * 100) + '%';
+      video.style.height = (height / total * 100) + '%';
+      video.addEventListener('playing', () => video.classList.add('playing'));
+      video.addEventListener('error', () => video.classList.remove('playing'));
+      clips.set(video, 'assets/dadok-motion/' + name + '.mp4');
+      container.append(video);
+      watch.observe(video);
+    }
+  }
+  const main = document.querySelector('main');
+  new MutationObserver(() => {
+    discard();
+    for (const button of main.querySelectorAll('[data-case-image]')) {
+      const segments = motionPages[button.dataset.caseImage]?.[Number(button.dataset.pageIndex)+1];
+      if (segments) mount(button, segments);
+    }
+  }).observe(main, {childList:true});
+  function clearStage() {
+    discard(stage);
+    if (image.parentNode !== stage) stage.replaceChildren(image);
+  }
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) { clearStage(); refreshPlayback(); }
+  });
   function size() {
     const width = Math.min(page().width, Math.max(1, stage.clientWidth - 32));
     image.style.width = Math.round(width * zoom) + 'px';
+    if (image.parentNode !== stage) image.parentNode.style.width = image.style.width;
     viewer.querySelector('.viewer-scale').textContent = Math.round(zoom * 100) + '%';
     control('out').disabled = zoom <= 1;
     control('in').disabled = zoom >= 4;
@@ -30,6 +108,15 @@
   }
   function update() {
     const item = page();
+    clearStage();
+    const segments = motionPages[slug]?.[index+1];
+    if (segments) {
+      const layer = document.createElement('div');
+      stage.append(layer);
+      layer.append(image);
+      mount(layer, segments);
+    }
+    refreshPlayback();
     image.src = item.src;
     image.alt = item.alt;
     image.width = item.width;
